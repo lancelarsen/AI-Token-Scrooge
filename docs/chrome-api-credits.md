@@ -60,3 +60,9 @@ References: [Chrome Native Messaging](https://developer.chrome.com/docs/extensio
 ### December 4 Recovery Verification
 
 The existing Chrome profile reported a missing message receiver and the popup stopped retrying. The source worker registered in a separate clean Chromium profile before the repair, so the cause of the existing profile's registration failure remains unconfirmed. Version 0.1.2 adds fixture coverage for failed initialization, native disconnect/retry, and missing or hung popup responses. All 15 extension tests passed. In a separate clean Chromium profile, the 0.1.2 worker registered, and the popup recovered from an unavailable response when a synthetic successful response became available. The Windows app was published with installed SDK 10.0.404 because pinned 10.0.403 was unavailable, then restarted and observed in the native UI. These tests do not establish a fresh live billing read. Reloading the updated extension in the existing Chrome profile and reconciling a new Scrooge observation remain required.
+
+### Current Grant Accounting
+
+Extension 0.1.3 calculates the usage bar and alert allowance from effective, unexpired grants. Expired, scheduled, held, and future grants do not count. Fully spent current grants remain in the denominator until expiry, while only grants with money left appear in expiration details. Each response is recalculated, so monthly replacement grants start with their own reported usage. The provider's available balance must reconcile with the current grants; a discrepancy reports unsupported data rather than an invented balance.
+
+Regression fixtures cover $0.05 used out of $200 after a $116 grant expires, exact monthly boundaries, same-size replacements, multiple current grants, exhaustion, no renewal, and alert evaluation. Live monthly rollover remains unverified. Existing installations must reload the extension to apply this calculation; cached history is not rewritten.

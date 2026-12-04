@@ -32,6 +32,7 @@
           Math.abs(granted-used-available) > 0.000001 || !Array.isArray(data.grants?.data) || data.grants.data.length > 1000)
         throw new Error('shape');
       const ids = new Set(), grants = [], now = Date.now()/1000;
+      let currentGranted = 0, currentUsed = 0;
       for (const g of data.grants.data) {
         if (!validId(g.id) || ids.has(g.id) || ![g.grant_amount,g.used_amount].every(number) ||
             g.grant_amount < 0 || g.used_amount < 0 || typeof g.is_scheduled !== 'boolean' ||
@@ -40,11 +41,15 @@
           throw new Error('shape');
         ids.add(g.id);
         if (!g.is_scheduled && !g.is_held_for_prepaid_transition && g.effective_at !== null && g.effective_at <= now &&
-            (g.expires_at === null || g.expires_at > now) && g.grant_amount > g.used_amount)
-          grants.push({id:g.id, remaining:g.grant_amount-g.used_amount,
+            (g.expires_at === null || g.expires_at > now)) {
+          // Keep exhausted current grants in the denominator until they expire.
+          currentGranted += g.grant_amount; currentUsed += g.used_amount;
+          if (g.grant_amount > g.used_amount) grants.push({id:g.id, remaining:g.grant_amount-g.used_amount,
             expiresAt:g.expires_at === null ? null : new Date(g.expires_at*1000).toISOString()});
+        }
       }
-      reading = {organization:scope, granted,used,available,grants};
+      if (Math.abs(currentGranted-currentUsed-available) > 0.000001) throw new Error('current balance');
+      reading = {organization:scope, granted:currentGranted,used:currentUsed,available,grants};
     }
     publish();
   }

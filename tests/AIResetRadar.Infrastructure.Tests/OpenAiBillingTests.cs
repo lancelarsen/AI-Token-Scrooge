@@ -52,10 +52,54 @@ public sealed class OpenAiBillingTests
         var empty = OpenAiBilling.Read(Identity, Account.Scope, Payload(0, 0, grants: []), Now);
         Assert.Equal(0, empty.Available);
         Assert.Equal(CapacityState.Exhausted, OpenAiBilling.Snapshot(Account, empty, Now).Windows[0].Capacity());
-        var overage = OpenAiBilling.Read(Identity, Account.Scope, Payload(75, 78, grants: []), Now);
+        var overage = OpenAiBilling.Read(Identity, Account.Scope, Payload(75, 78, grants: [Grant("overage", 75, 78, null)]), Now);
         Assert.Equal(-3, OpenAiBilling.Snapshot(Account, overage, Now).Windows[0].Remaining);
-        var unknown = OpenAiBilling.Read(Identity, Account.Scope, Payload(grants: [Grant("g", 75, 0, null)]), Now);
+        var unknown = OpenAiBilling.Read(Identity, Account.Scope, Payload(used: 0, grants: [Grant("g", 75, 0, null)]), Now);
         Assert.Null(Assert.Single(unknown.Grants).ExpiresAt);
+    }
+
+    [Fact]
+    public void CurrentMonthlyGrantDrivesSharedBarAndCapacity()
+    {
+        var reading = OpenAiBilling.Read(Identity, Account.Scope,
+            Payload(316, 116.05m, grants: [Grant("old", 116, 116, 1800000000), Grant("new", 200, .05m, 1802592000)]), Now);
+        var snapshot = OpenAiBilling.Snapshot(Account, reading, Now);
+        var window = Assert.Single(snapshot.Windows);
+        Assert.Equal(200m, window.Limit);
+        Assert.Equal(.05m, window.Used);
+        Assert.Equal(199.95m, window.Remaining);
+        Assert.Equal(99.975m, window.RemainingPercent);
+        Assert.Equal(CapacityState.Healthy, window.Capacity());
+        Assert.Empty(AlertEvaluator.Evaluate(Account, null, snapshot, new RadarSettings(InfoThreshold: 80), Now));
+        Assert.Equal("$0.05 Used", new QuotaRow(Account, snapshot, window).UsedText);
+        Assert.Equal("$199.95 Left", new QuotaRow(Account, snapshot, window).LeftText);
+    }
+
+    [Fact]
+    public void SameSizeMonthlyRolloverReplacesUsageAtExactBoundary()
+    {
+        var rows = new[] { Grant("old", 200, 190, 1800000000),
+            Grant("new", 200, 0, 1802592000, effective: 1800000000) };
+        var before = OpenAiBilling.Read(Identity, Account.Scope, Payload(400, 390, grants: rows), Now.AddSeconds(-1));
+        var after = OpenAiBilling.Read(Identity, Account.Scope, Payload(400, 200, grants: rows), Now);
+        Assert.Equal(190m, before.Used);
+        Assert.Equal(200m, after.Granted);
+        Assert.Equal(0m, after.Used);
+        Assert.Equal("new", Assert.Single(after.Grants).Id);
+        Assert.Empty(AlertEvaluator.Evaluate(Account, OpenAiBilling.Snapshot(Account, before, Now.AddSeconds(-1)),
+            OpenAiBilling.Snapshot(Account, after, Now), new RadarSettings(), Now));
+    }
+
+    [Fact]
+    public void CurrentExhaustedGrantCountsUntilExpiryAndNoRenewalIsInvented()
+    {
+        var rows = new[] { Grant("spent", 200, 200, 1800000000) };
+        var before = OpenAiBilling.Read(Identity, Account.Scope, Payload(200, 200, grants: rows), Now.AddSeconds(-1));
+        Assert.Equal(200m, before.Granted);
+        Assert.Equal(CapacityState.Exhausted, OpenAiBilling.Snapshot(Account, before, Now).Windows[0].Capacity());
+        var after = OpenAiBilling.Read(Identity, Account.Scope, Payload(200, 200, grants: rows), Now);
+        Assert.Equal(0m, after.Granted);
+        Assert.Equal(0m, after.Used);
     }
 
     [Fact]

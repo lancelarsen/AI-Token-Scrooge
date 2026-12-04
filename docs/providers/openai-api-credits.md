@@ -45,14 +45,16 @@ The installed Codex client `0.167.0-alpha.3.2` was also inspected through its ge
 | User Identity | `user.id` in the login response | Require a stable identifier |
 | Organization Membership | `user.orgs.data[].id` | Require membership in the request's billing organization |
 | Billing Scope | `OpenAI-Organization` on the grant request | Bind the connection and verify every refresh |
-| Granted USD | `total_granted` | Preserve decimal precision and provider provenance |
-| Used USD | `total_used` | Preserve decimal precision |
-| Available USD | `total_available` | Reconcile with granted minus used; preserve negative overage |
+| Granted USD | Sum of current `grant_amount` values | Exclude expired, future, scheduled, and held grants; retain exhausted current grants |
+| Used USD | Sum of current `used_amount` values | Exclude usage and forfeitures from expired grants |
+| Available USD | `total_available` | Reconcile with both lifetime totals and current granted minus used; reject inconsistent readings |
 | Grant Remaining | `grant_amount - used_amount` | Keep positive, effective, available grants for expiry display |
 | Grant Timing | `effective_at`, `expires_at` | Unix timestamps; keep unknown expiry unknown |
 | Exclusions | `is_scheduled`, `is_held_for_prepaid_transition` | Do not show these as currently available grants |
 | Provider Data Timestamp | Not supplied by the inspected response | Keep unknown; record the local observation time separately |
 | Benefit Attribution | Not supplied by the inspected grant records | Do not infer it |
+
+Current means effective at the observation time and not expired at that time. Every read recomputes the pool from the returned grants, including a same-size monthly replacement. No future grant is assumed. The shared usage bar and capacity alerts use these current totals; the lifetime totals are validation inputs only.
 
 An unreadable or inconsistent response fails as unsupported instead of becoming zero usage. A zero pool and negative available balance are valid accounting states. Expirations are amber timeline events, not quota refreshes. The shared bar shows dollar amounts; history uses percentage remaining in the reported pool and starts a new segment when its denominator changes.
 

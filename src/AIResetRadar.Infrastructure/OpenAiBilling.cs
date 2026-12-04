@@ -49,10 +49,11 @@ public static class OpenAiBilling
             var used = root.GetProperty("total_used").GetDecimal();
             var available = root.GetProperty("total_available").GetDecimal();
             if (granted < 0 || used < 0 || Math.Abs(granted - used - available) > 0.000001m) throw Invalid();
+            decimal currentGranted = 0, currentUsed = 0;
             var grants = new List<ApiCreditGrant>();
             var ids = new HashSet<string>(StringComparer.Ordinal);
             var items = root.GetProperty("grants").GetProperty("data");
-            if (items.GetArrayLength() > 10000) throw Invalid();
+            if (items.GetArrayLength() > 1000) throw Invalid();
             foreach (var item in items.EnumerateArray())
             {
                 var id = Id(item.GetProperty("id").GetString());
@@ -64,10 +65,15 @@ public static class OpenAiBilling
                 var effective = Timestamp(item, "effective_at");
                 var scheduled = item.GetProperty("is_scheduled").GetBoolean();
                 var held = item.GetProperty("is_held_for_prepaid_transition").GetBoolean();
-                if (!scheduled && !held && effective <= now && (expiry is null || expiry > now) && amount > spent)
-                    grants.Add(new(id, amount - spent, expiry));
+                if (!scheduled && !held && effective <= now && (expiry is null || expiry > now))
+                {
+                    currentGranted += amount;
+                    currentUsed += spent;
+                    if (amount > spent) grants.Add(new(id, amount - spent, expiry));
+                }
             }
-            return new(identity.Subject, organization, granted, used, available, grants);
+            if (Math.Abs(currentGranted - currentUsed - available) > 0.000001m) throw Invalid();
+            return new(identity.Subject, organization, currentGranted, currentUsed, available, grants);
         }
         catch (Exception e) when (e is KeyNotFoundException or InvalidOperationException or FormatException or OverflowException or ArgumentOutOfRangeException)
         { throw Invalid(); }
@@ -80,7 +86,7 @@ public static class OpenAiBilling
         return new(account.Id, account.Subject, account.Scope, now,
             [new("openai-api/credits", "API Credits · USD", UsageUnit.Usd, reading.Used, reading.Granted, null,
                 AllowanceSource: AllowanceProvenance.Provider)], null, SourceHealth.Healthy,
-            "Full organization API credit pool, including purchased and promotional credits. Billing data may lag. Expiration does not promise a renewal grant.",
+            "Current organization API credit grants, including purchased and promotional credits. Expired grants are excluded from usage and allowance. Billing data may lag. Expiration does not promise a renewal grant.",
             PlanType: "api", ApiCreditGrants: reading.Grants);
     }
 
