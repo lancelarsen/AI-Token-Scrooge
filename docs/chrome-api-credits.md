@@ -31,6 +31,10 @@ Keep Chrome running with the extension enabled. Each scheduled Scrooge read open
 
 The extension reconnects its native host on a 30-second alarm after Scrooge restarts. An immediate refresh during reconnection can report Chrome unavailable; retry after the extension reconnects. Closed Chrome, sign-out, a changed provider response, missing billing permission, or an interrupted bridge leaves the previous Scrooge reading stale or unavailable. It does not become a new zero balance. Provider rate limits retain a bounded retry delay.
 
+Extension 0.1.2 keeps the popup retrying when the background worker is unavailable and reports a separate background-connection error instead of remaining on Checking Connection. Each popup request has a five-second timeout. If the error persists, reload **Scrooge API Credits** on `chrome://extensions`, reopen the popup, and inspect **Errors** if it still fails. A worker that has not registered cannot repair itself through its own reconnect alarm.
+
+Worker listeners register synchronously. Native connection waits until old-tab cleanup finishes; failed alarm or session-storage initialization no longer prevents the connection attempt. Synchronous native-host errors leave the listeners available for another attempt.
+
 This preview supports one connected Chrome profile at a time. Multiple simultaneous Chrome profiles and different API organizations require further live testing. Requests use a fresh ID and document identity; canceled or previous-process responses cannot satisfy a new read. Account removal and reconnect still use Scrooge's existing persistence and stale-result protections.
 
 ## Data and Permissions
@@ -52,3 +56,7 @@ Run `node --test extensions/scrooge-api-credits/tests/*.test.js` and the .NET so
 User-provided screenshots on November 17, 2026 confirmed the extension read $115.99 remaining and the connected Scrooge row displayed the same balance and November 29 expiration. This establishes initial connection only. Before release, refresh with Chrome open, restart both apps, close Chrome, change the selected organization, remove/reconnect the account, and verify compact/native rendering.
 
 References: [Chrome Native Messaging](https://developer.chrome.com/docs/extensions/develop/concepts/native-messaging), [Content Scripts](https://developer.chrome.com/docs/extensions/reference/manifest/content-scripts), and [Service Worker Lifecycle](https://developer.chrome.com/docs/extensions/develop/concepts/service-workers/lifecycle).
+
+### December 4 Recovery Verification
+
+The existing Chrome profile reported a missing message receiver and the popup stopped retrying. The source worker registered in a separate clean Chromium profile before the repair, so the cause of the existing profile's registration failure remains unconfirmed. Version 0.1.2 adds fixture coverage for failed initialization, native disconnect/retry, and missing or hung popup responses. All 15 extension tests passed. In a separate clean Chromium profile, the 0.1.2 worker registered, and the popup recovered from an unavailable response when a synthetic successful response became available. The Windows app was published with installed SDK 10.0.404 because pinned 10.0.403 was unavailable, then restarted and observed in the native UI. These tests do not establish a fresh live billing read. Reloading the updated extension in the existing Chrome profile and reconciling a new Scrooge observation remain required.

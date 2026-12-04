@@ -1,17 +1,20 @@
 import {PAGE,normalizeReading,matches} from './validation.js';
 const jobs = new Map();
 let port = null, status = 'Open Scrooge to Connect', connecting = false;
+let ready = false;
+const retryStatus = 'Open Scrooge and Check the Chrome Bridge Installation';
 async function closeJob(job) {
   jobs.delete(job.id);
   if (!job.interactive && job.tabId !== undefined) {
     const tab = await chrome.tabs.get(job.tabId).catch(() => null);
     if (tab && !tab.active) await chrome.tabs.remove(job.tabId).catch(() => {});
   }
-  await chrome.storage.session.set({ownedTabs:[...jobs.values()].filter(j => !j.interactive).map(j => j.tabId)});
+  await chrome.storage.session.set({ownedTabs:[...jobs.values()].filter(j => !j.interactive).map(j => j.tabId)}).catch(() => {});
 }
 async function finish(job, payload) {
   if (jobs.get(job.id) !== job) return;
-  port?.postMessage({type:'result',id:job.id,...payload});
+  try { port?.postMessage({type:'result',id:job.id,...payload}); }
+  catch { status = retryStatus; await closeJob(job); return; }
   status = payload.reading ? 'Balance Sent to Scrooge' : 'Billing Read Needs Attention';
   await closeJob(job);
 }
@@ -31,7 +34,7 @@ async function read(message) {
   } catch { await finish(job,{error:'offline'}); }
 }
 function connect() {
-  if (port || connecting) return;
+  if (!ready || port || connecting) return;
   connecting = true;
   try {
     const current = chrome.runtime.connectNative('com.aitokenscrooge.billing');
@@ -43,9 +46,11 @@ function connect() {
     current.onDisconnect.addListener(() => {
       void chrome.runtime.lastError;
       if (port !== current) return;
-      port = null; status = 'Open Scrooge and Check the Chrome Bridge Installation';
+      port = null; status = retryStatus;
       for (const job of [...jobs.values()]) void closeJob(job);
     });
+  } catch {
+    port = null; status = retryStatus;
   } finally { connecting = false; }
 }
 chrome.runtime.onMessage.addListener((message,sender,respond) => {
@@ -95,18 +100,23 @@ chrome.tabs.onRemoved.addListener(tabId => {
   const job = [...jobs.values()].find(j=>j.tabId === tabId);
   if (job) void finish(job,{error:'offline'});
 });
-chrome.alarms.onAlarm.addListener(() => connect());
+chrome.alarms.onAlarm.addListener(alarm => { if (alarm.name === 'reconnect') connect(); });
 chrome.runtime.onStartup.addListener(connect);
 chrome.runtime.onInstalled.addListener(connect);
 async function initialize() {
-  await chrome.alarms.create('reconnect',{periodInMinutes:0.5});
+  // A failure of optional bookkeeping must not disable native messaging.
+  try { await chrome.alarms.create('reconnect',{periodInMinutes:0.5}); } catch {}
   // Recover only our temporary inactive tabs after an unexpected service-worker exit.
-  const saved = await chrome.storage.session.get('ownedTabs');
-  for (const tabId of saved.ownedTabs ?? []) {
-    const tab = await chrome.tabs.get(tabId).catch(()=>null);
-    if (tab && !tab.active) await chrome.tabs.remove(tabId).catch(()=>{});
-  }
-  await chrome.storage.session.set({ownedTabs:[]});
+  try {
+    const saved = await chrome.storage.session.get('ownedTabs');
+    for (const tabId of Array.isArray(saved.ownedTabs) ? saved.ownedTabs : []) {
+      const tab = await chrome.tabs.get(tabId).catch(()=>null);
+      if (tab && !tab.active) await chrome.tabs.remove(tabId).catch(()=>{});
+    }
+    await chrome.storage.session.set({ownedTabs:[]});
+  } catch {}
+  // Do not accept new jobs while startup cleanup can still remove their tabs.
+  ready = true;
   connect();
 }
 // Service workers cannot use top-level await. Register listeners synchronously above.

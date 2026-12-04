@@ -27,7 +27,7 @@
     "service_worker": "worker.js",
     "type": "module"
   },
-  "version": "0.1.1",
+  "version": "0.1.2",
   "icons": { "16": "icon.png", "32": "icon.png", "48": "icon.png", "128": "icon.png" },
   "minimum_chrome_version": "120",
   "host_permissions": [
