@@ -41,8 +41,10 @@
           throw new Error('shape');
         ids.add(g.id);
         if (!g.is_scheduled && !g.is_held_for_prepaid_transition && g.effective_at !== null && g.effective_at <= now &&
-            (g.expires_at === null || g.expires_at > now)) {
-          // Keep exhausted current grants in the denominator until they expire.
+            (g.expires_at === null || g.expires_at > now) &&
+            !(g.expires_at === null && g.grant_amount === g.used_amount)) {
+          // Platform reports retired consumed grants with no expiry as Inactive.
+          // Keep dated exhausted grants until expiry; preserve negative overage.
           currentGranted += g.grant_amount; currentUsed += g.used_amount;
           if (g.grant_amount > g.used_amount) grants.push({id:g.id, remaining:g.grant_amount-g.used_amount,
             expiresAt:g.expires_at === null ? null : new Date(g.expires_at*1000).toISOString()});

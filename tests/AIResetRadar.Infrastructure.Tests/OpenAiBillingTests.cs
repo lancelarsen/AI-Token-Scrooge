@@ -76,6 +76,23 @@ public sealed class OpenAiBillingTests
     }
 
     [Fact]
+    public void InactiveConsumedGrantWithUnknownExpiryDoesNotInflateUsageOrAlerts()
+    {
+        var reading = OpenAiBilling.Read(Identity, Account.Scope,
+            Payload(316, 116.04650212m, grants: [Grant("inactive", 116, 116, null), Grant("current", 200, .04650212m, 1802592000)]), Now);
+        var snapshot = OpenAiBilling.Snapshot(Account, reading, Now);
+        var window = Assert.Single(snapshot.Windows);
+        Assert.Equal(200m, window.Limit);
+        Assert.Equal(.04650212m, window.Used);
+        Assert.Equal(199.95349788m, window.Remaining);
+        Assert.Equal("$0.05 Used", new QuotaRow(Account, snapshot, window).UsedText);
+        Assert.Empty(AlertEvaluator.Evaluate(Account, null, snapshot, new RadarSettings(InfoThreshold: 80), Now));
+        var empty = OpenAiBilling.Read(Identity, Account.Scope, Payload(116, 116, grants: [Grant("inactive", 116, 116, null)]), Now);
+        Assert.Equal(0m, empty.Granted);
+        Assert.Equal(CapacityState.Exhausted, OpenAiBilling.Snapshot(Account, empty, Now).Windows[0].Capacity());
+    }
+
+    [Fact]
     public void SameSizeMonthlyRolloverReplacesUsageAtExactBoundary()
     {
         var rows = new[] { Grant("old", 200, 190, 1800000000),

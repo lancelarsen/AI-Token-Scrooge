@@ -67,3 +67,16 @@ test('expiration without renewal is an empty pool, not a fabricated monthly allo
 test('inconsistent current balance fails instead of creating misleading capacity',async()=>{
   assert.equal((await readAt([grant('active',200,.05,1,200)],150,100)).error,'unsupported');
 });
+
+test('Platform inactive consumed grant with null expiry does not inflate current allowance',async()=>{
+  const r=(await readAt([grant('inactive',116,116,1,null),grant('current',200,.04650212,100,200)],150,199.95349788)).reading;
+  assert.equal(r.granted,200);assert.equal(r.used,.04650212);assert.equal(r.available,199.95349788);
+});
+test('null expiry alone is not inactive: retain remaining credit and overage',async()=>{
+  const r=(await readAt([grant('purchased',50,10,1,null)],150,40)).reading;
+  assert.equal(r.granted,50);assert.equal(r.used,10);
+  const debt=(await readAt([grant('overage',50,52,1,null)],150,-2)).reading;
+  assert.equal(debt.used,52);assert.equal(debt.available,-2);
+  const empty=(await readAt([grant('inactive',50,50,1,null)],150,0)).reading;
+  assert.equal(empty.granted,0);assert.equal(empty.used,0);
+});

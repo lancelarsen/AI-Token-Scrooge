@@ -65,7 +65,8 @@ public static class OpenAiBilling
                 var effective = Timestamp(item, "effective_at");
                 var scheduled = item.GetProperty("is_scheduled").GetBoolean();
                 var held = item.GetProperty("is_held_for_prepaid_transition").GetBoolean();
-                if (!scheduled && !held && effective <= now && (expiry is null || expiry > now))
+                if (!scheduled && !held && effective <= now && (expiry is null || expiry > now) &&
+                    !(expiry is null && amount == spent))
                 {
                     currentGranted += amount;
                     currentUsed += spent;
