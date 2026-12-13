@@ -54,7 +54,7 @@ public class HorizonTimelineTests
         Assert.True(days[0].IsToday);
         Assert.Equal(7, days[0].Events.Length);
         Assert.Empty(days[1].Events);
-        Assert.True(Assert.Single(days[^1].Events).IsExpiry);
+        Assert.True(Assert.Single(days[^1].Events).IsEarnedResetExpiry);
         Assert.Equal(new DateOnly(2026, 10, 29), days[^1].Date);
     }
     [Fact]

@@ -22,6 +22,7 @@ public sealed record QuotaRow(ProviderAccount Account, QuotaSnapshot Snapshot, Q
 
 public sealed record HorizonEvent(string AccountId, string Title, string Detail, DateTimeOffset At, bool IsExpiry, string? WindowId = null, string? Provider = null, string? PlanBadge = null)
 {
+    public bool IsEarnedResetExpiry => IsExpiry && WindowId != "openai-api/credits";
     public string DisplayTitle => UiTitle.CapitalizeWords(Title);
 }
 

@@ -319,10 +319,10 @@ public sealed class HistoryTimelineView : Grid
 
     View FutureEvent(HorizonEvent e)
     {
-        var accent = Color.FromArgb(e.IsExpiry ? "#EAAA51" : "#B5A0F4");
+        var accent = Color.FromArgb(e.IsEarnedResetExpiry ? "#EAAA51" : "#B5A0F4");
         var icon = new Grid { WidthRequest = 62, HeightRequest = 49 };
         icon.Add(new Border { WidthRequest = 42, HeightRequest = 42, VerticalOptions = LayoutOptions.Start, HorizontalOptions = LayoutOptions.Center,
-            Stroke = accent, StrokeThickness = 2, BackgroundColor = Color.FromArgb(e.IsExpiry ? "#49321D" : "#352A50"), StrokeShape = new RoundRectangle { CornerRadius = 12 },
+            Stroke = accent, StrokeThickness = 2, BackgroundColor = Color.FromArgb(e.IsEarnedResetExpiry ? "#49321D" : "#352A50"), StrokeShape = new RoundRectangle { CornerRadius = 12 },
             Content = new Image { Source = Logo(e.Provider ?? "OpenAI"), WidthRequest = 27, HeightRequest = 27 } });
         if (e.PlanBadge is { } badge) icon.Add(new Border { Padding = new Thickness(5, 1), HorizontalOptions = LayoutOptions.Center, VerticalOptions = LayoutOptions.End,
             BackgroundColor = Color.FromArgb("#1C1E24"), Stroke = accent, StrokeShape = new RoundRectangle { CornerRadius = 6 },
