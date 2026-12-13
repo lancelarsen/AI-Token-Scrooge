@@ -23,6 +23,23 @@ public class HistoryDemoTests
     }
 
     [Fact]
+    public void SimultaneousCreditAndResetExpirationsKeepDistinctLabels()
+    {
+        var (accounts, snapshots) = Fixture();
+        var api = new ProviderAccount("demo-api", "OpenAI API", "Personal", "api", "org", Unit: UsageUnit.Usd);
+        snapshots[api.Id] = new(api.Id, api.Subject, api.Scope, Now,
+            [new("openai-api/credits", "API Credits", UsageUnit.Usd, 10, 50, null)], null,
+            SourceHealth.Demo, ApiCreditGrants: []);
+        var series = HistoryDemo.Build([api, .. accounts], snapshots, Now, TimeZoneInfo.Utc);
+        var grant = Assert.Single(series[0].Events);
+        var reset = Assert.Single(series[1].Events, e => e.Kind == HistoryEventKind.EarnedResetExpiration);
+        Assert.Equal(reset.At, grant.At);
+        Assert.Equal("API Credit Expiration", grant.EventLabel);
+        Assert.Equal("Reset Expiration", reset.EventLabel);
+        Assert.NotEqual(grant.Kind, reset.Kind);
+    }
+
+    [Fact]
     public void FourAccountsHaveDistinctIdentityActualEndpointsAndSevenDaysOfDemoHistory()
     {
         var (accounts, snapshots) = Fixture();
@@ -50,7 +67,7 @@ public class HistoryDemoTests
         var gapEnd = Assert.Single(claude.Points, p => p.InterpolatedFromPrevious);
         Assert.Null(gapEnd.ReplenishedFrom);
         var plus = result[0];
-        var expiry = Assert.Single(plus.Events, e => e.Kind == HistoryEventKind.ReportedExpiration);
+        var expiry = Assert.Single(plus.Events, e => e.Kind == HistoryEventKind.EarnedResetExpiration);
         var nextPoint = plus.Points.First(p => p.At > expiry.At);
         Assert.Null(nextPoint.ReplenishedFrom);
         Assert.Empty(result.Single(s => s.Account.Provider == "GitHub Copilot").Events);

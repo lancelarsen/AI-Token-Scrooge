@@ -34,12 +34,16 @@ The portable folder contains the original app and `Launcher/Scrooge.exe`. The la
 - `current-version.txt` selects the active version. A temporary pointer is replaced after staging succeeds.
 - `update.lock` coordinates the stable launcher and update helper.
 
+If the helper moves the new files but cannot update `current-version.txt`, reopen Scrooge and retry the same release. The helper verifies and extracts the package again. It reuses the existing version folder only when the directory entries, file sizes, and SHA-256 hashes match the fresh extraction. If it finds a link, an extra file, or any other mismatch, it leaves the folder and active version unchanged.
+
+This recovery runs in the portable folder’s original `Launcher/Scrooge.exe`. In-app updates leave that launcher in place. If an older launcher reports an error on every retry, extract the latest release into a fresh folder.
+
 The original executable forwards subsequent launches to the selected version, preserving existing shortcuts. Windows startup uses the stable launcher when present. The original bootstrap files remain in place because shortcuts may refer to them; they are not offered as a rollback version. The helper removes the previous version directory after launching the new one. Locked files or directories containing app data are preserved rather than forcibly removed.
 
 Paths must be ordinary directories without reparse points. ZIP entries cannot escape staging, duplicate a path, create a link, or contain app data. Cleanup is restricted to updater-owned staging and version directories. The helper checks the parent PID, start time, and executable path, verifies the ZIP again before signaling readiness, and waits for a normal exit. It does not elevate or kill the monitoring process. Scrooge must have write access to its portable folder.
 
 ## Verification
 
-Regression tests cover numeric ordering, invalid versions, old preference defaults, the check schedule, release selection, digest and size mismatch, redirect restrictions, unsafe and duplicate ZIP paths, incomplete packages, version/protocol mismatch, activation, and preserving local data.
+Regression tests cover numeric ordering, invalid versions, old preference defaults, the check schedule, release selection, digest and size mismatch, redirect restrictions, unsafe and duplicate ZIP paths, incomplete packages, version/protocol mismatch, activation, and preserving local data. Activation tests retry after a locked pointer and check that unrelated, modified, or incomplete version folders stay untouched.
 
 Native acceptance must separately exercise Settings at desktop and compact sizes, save/reopen of the check preference, an actual download, restart handoff, preserved data-directory arguments, reopening through the original executable, and the published workflow. Unit tests alone do not establish those results.

@@ -34,7 +34,7 @@ A provider is ready only after mapping and failure tests, identity/scope isolati
 
 ## Windows Installer
 
-Date-based versions and portable updates are being implemented. The [Update Guide](../docs/app-updates.md) defines the release and native acceptance requirements; this does not complete the signed-installer task below.
+Portable update retries now compare an interrupted installation with the freshly verified package. Native acceptance still needs a locked version pointer and a retry with the rebuilt launcher. The [Update Guide](../docs/app-updates.md) defines the release and native acceptance requirements; this does not complete the signed-installer task below.
 
 - [ ] Provide a signed Windows installer
 

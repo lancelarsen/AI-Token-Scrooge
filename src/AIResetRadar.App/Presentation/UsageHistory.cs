@@ -2,13 +2,22 @@ using AIResetRadar.Core;
 
 namespace AIResetRadar.App.Presentation;
 
-public enum HistoryEventKind { ScheduledRefresh, ReportedExpiration }
+public enum HistoryEventKind { ScheduledRefresh, EarnedResetExpiration, ApiCreditExpiration }
 
 public sealed record HistoryPoint(DateTimeOffset At, decimal RemainingPercent, string WindowId,
     bool StartsSegment, DateTimeOffset? PreviousObservedAt = null, decimal? ReplenishedFrom = null, bool InterpolatedFromPrevious = false);
 
 public sealed record HistoryEvent(string AccountId, string? WindowId, string Id, DateTimeOffset At,
-    HistoryEventKind Kind, DateTimeOffset ReportedAt, string Detail);
+    HistoryEventKind Kind, DateTimeOffset ReportedAt, string Detail)
+{
+    public string EventLabel => Kind switch
+    {
+        HistoryEventKind.ApiCreditExpiration => "API Credit Expiration",
+        HistoryEventKind.EarnedResetExpiration => "Reset Expiration",
+        HistoryEventKind.ScheduledRefresh => "Quota Refresh",
+        _ => throw new ArgumentOutOfRangeException(nameof(Kind))
+    };
+}
 
 public sealed record HistorySeries(ProviderAccount Account, string Period, string PlanLabel,
     HistoryPoint[] Points, HistoryEvent[] Events, string? Status = null)
@@ -110,12 +119,12 @@ public static class UsageHistory
             foreach (var grant in snapshot.ApiCreditGrants ?? [])
                 if (grant.Remaining > 0 && grant.ExpiresAt is { } expires)
                     expirations[grant.Id] = new(account.Id, "openai-api/credits", $"api-credit:{grant.Id}", expires,
-                        HistoryEventKind.ReportedExpiration, snapshot.ObservedAt, "Last Reported API Credit Expiration");
+                        HistoryEventKind.ApiCreditExpiration, snapshot.ObservedAt, "Last Reported API Credit Expiration");
             foreach (var credit in snapshot.Reserve?.Credits ?? [])
             {
                 if (credit.Status == "available" && credit.ExpiresAt is { } expiry)
                     expirations[credit.Id] = new(account.Id, null, $"credit:{credit.Id}", expiry,
-                        HistoryEventKind.ReportedExpiration, snapshot.ObservedAt, "Last Reported Earned Reset Expiration");
+                        HistoryEventKind.EarnedResetExpiration, snapshot.ObservedAt, "Last Reported Earned Reset Expiration");
                 else if (credit.Status is "used" or "redeemed" && expirations.TryGetValue(credit.Id, out var known) && snapshot.ObservedAt < known.At)
                     expirations.Remove(credit.Id);
             }

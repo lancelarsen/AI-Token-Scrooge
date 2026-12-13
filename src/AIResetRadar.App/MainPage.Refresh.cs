@@ -98,6 +98,9 @@ public sealed partial class MainPage
                 }
                 catch
                 {
+                    // Only shorten successful reads. Provider failures keep their backoff and Retry-After.
+                    if (reading is not null && nextRefresh.TryGetValue(account.Id, out var scheduled))
+                        nextRefresh[account.Id] = RefreshSchedule.AfterSaveFailure(scheduled, DateTimeOffset.UtcNow);
                     // Preserve the last committed values so the next read can retry any alert crossing.
                     var last = previous ?? new(account.Id, account.Subject, account.Scope, now, [], null);
                     snapshot = last with { Health = SourceHealth.Stale,

@@ -137,6 +137,54 @@ public sealed class UpdateTests : IDisposable
     }
 
     [Fact]
+    public async Task RetryAfterLockedPointerReusesTheVerifiedVersion()
+    {
+        var package = Package();
+        var ready = Path.Combine(root, "ready");
+        await UpdatePackage.ExtractAsync(package.Zip, ready, package.Release, default);
+        File.WriteAllText(Path.Combine(root, "current-version.txt"), Current.ToString());
+        using (File.Open(Path.Combine(root, "current-version.pending"), FileMode.CreateNew, FileAccess.Write, FileShare.None))
+            Assert.Throws<IOException>(() => UpdateInstallation.Activate(root, Next.ToString(), ready));
+
+        Assert.False(Directory.Exists(ready));
+        Assert.Equal(Current.ToString(), UpdateInstallation.ActiveVersion(root));
+        await UpdatePackage.ExtractAsync(package.Zip, ready, package.Release, default);
+        UpdateInstallation.Activate(root, Next.ToString(), ready);
+        Assert.Equal(Next.ToString(), UpdateInstallation.ActiveVersion(root));
+        Assert.True(File.Exists(Path.Combine(UpdateInstallation.ApplicationDirectory(root), "AIResetRadar.App.exe")));
+    }
+
+    [Theory]
+    [InlineData("unrelated")]
+    [InlineData("extra-data")]
+    [InlineData("modified")]
+    [InlineData("missing")]
+    public async Task RetryPreservesUnrecognizedVersionDirectory(string scenario)
+    {
+        var package = Package();
+        var ready = Path.Combine(root, "ready");
+        var destination = UpdatePackage.Child(root, "Versions/" + Next);
+        await UpdatePackage.ExtractAsync(package.Zip, ready, package.Release, default);
+        if (scenario == "unrelated") Directory.CreateDirectory(destination);
+        else await UpdatePackage.ExtractAsync(package.Zip, destination, package.Release, default);
+
+        var file = Path.Combine(destination, scenario switch
+        {
+            "unrelated" => "notes.txt",
+            "extra-data" => "radar.db",
+            _ => "Launcher/Scrooge.exe"
+        });
+        if (scenario == "missing") File.Delete(file);
+        else File.WriteAllText(file, "different"); // Same length as the synthetic executable.
+
+        Assert.Throws<IOException>(() => UpdateInstallation.Activate(root, Next.ToString(), ready));
+        Assert.Null(UpdateInstallation.ActiveVersion(root));
+        Assert.True(Directory.Exists(ready));
+        if (scenario == "missing") Assert.False(File.Exists(file));
+        else Assert.Equal("different", File.ReadAllText(file));
+    }
+
+    [Fact]
     public void RestartPreservesArgumentsAndResolvesTheDataDirectory()
     {
         var data = Path.Combine(root, "space in data");

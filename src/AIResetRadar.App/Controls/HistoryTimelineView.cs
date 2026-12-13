@@ -291,8 +291,7 @@ public sealed class HistoryTimelineView : Grid
             laneEnds[lane] = x + width / 2f;
             for (var i = 0; i < kinds.Length; i++)
                 historicalMarkers.Add((x - width / 2f + 11 + i * 24, railY + lane * 24, kinds[i], kinds.Length == 1 ? values.Length : 1));
-            var eventType = group.Key.Kind == HistoryEventKind.ReportedExpiration ? "Reset Expiration" : "Quota Refresh";
-            var details = string.Join("\n\n", values.Select(v => $"{v.Series.Account.Provider} / {v.Series.Account.Nickname} · {v.Series.PlanLabel}\n{eventType}: {TimeZones.Format(v.Event.At, zone)}\n{v.Event.Detail}"));
+            var details = string.Join("\n\n", values.Select(v => $"{v.Series.Account.Provider} / {v.Series.Account.Nickname} · {v.Series.PlanLabel}\n{v.Event.EventLabel}: {TimeZones.Format(v.Event.At, zone)}\n{v.Event.Detail}"));
             var key = "history:" + details;
             active.Add(key);
             if (!eventViews.TryGetValue(key, out var view)) {
@@ -426,8 +425,8 @@ public sealed class HistoryTimelineView : Grid
                 }
             }
             foreach (var marker in owner.historicalMarkers) {
-                var expiry = marker.Kind == HistoryEventKind.ReportedExpiration;
-                c.FillColor = Color.FromArgb(expiry ? "#EAAA51" : "#B99AF8");
+                var expiry = marker.Kind != HistoryEventKind.ScheduledRefresh;
+                c.FillColor = Color.FromArgb(marker.Kind == HistoryEventKind.EarnedResetExpiration ? "#EAAA51" : "#B99AF8");
                 c.FillCircle(marker.X, marker.Y, 11);
                 c.Font = new Microsoft.Maui.Graphics.Font(marker.Count > 1 ? "Segoe UI Semibold" : "Segoe Fluent Icons");
                 c.FontSize = 14; c.FontColor = Color.FromArgb("#232429");
@@ -458,7 +457,7 @@ public sealed class HistoryTimelineView : Grid
             }
             foreach (var e in owner.Visible.SelectMany(s => s.Events)) {
                 var x = owner.PlotX(e.At); if (x < owner.AxisLeft || x > pastEnd) continue;
-                c.StrokeColor = Color.FromArgb(e.Kind == HistoryEventKind.ReportedExpiration ? "#EAAA51" : "#B99AF8").WithAlpha(.6f);
+                c.StrokeColor = Color.FromArgb(e.Kind == HistoryEventKind.EarnedResetExpiration ? "#EAAA51" : "#B99AF8").WithAlpha(.6f);
                 c.StrokeSize = 1; c.StrokeDashPattern = [4, 4]; c.DrawLine(x, owner.PlotTop, x, owner.plotBottom); c.StrokeDashPattern = null;
             }
             if (owner.cursor is { } hit) {
@@ -498,7 +497,7 @@ public sealed class HistoryTimelineView : Grid
             c.FillColor = Color.FromArgb(AppPalette.InteractionPurple); c.FillRoundedRectangle((float)thumb.Left + 1, 1, (float)thumb.Width, 20, 5);
             c.StrokeColor = Accent; c.DrawRoundedRectangle((float)thumb.Left + 1, 1, (float)thumb.Width, 20, 5);
             var events = owner.future.Select(e => (e.At, Expiry: e.IsExpiry, Future: true))
-                .Concat((owner.historyEnabled ? owner.Visible : []).SelectMany(s => s.Events.Select(e => (e.At, Expiry: e.Kind == HistoryEventKind.ReportedExpiration, Future: false))));
+                .Concat((owner.historyEnabled ? owner.Visible : []).SelectMany(s => s.Events.Select(e => (e.At, Expiry: e.Kind != HistoryEventKind.ScheduledRefresh, Future: false))));
             foreach (var group in events.GroupBy(e => (Day: DateOnly.FromDateTime(TimeZoneInfo.ConvertTime(e.At, owner.zone).DateTime), e.Expiry, e.Future))) {
                 var position = group.Key.Future ? owner.model.FutureDayPosition(group.Key.Day) : owner.model.PositionAt(group.First().At);
                 var x = 1 + (float)(position / owner.model.ContentWidth * width);

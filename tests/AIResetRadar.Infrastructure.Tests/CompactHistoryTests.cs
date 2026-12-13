@@ -68,7 +68,7 @@ public sealed class CompactHistoryTests
         var actual = UsageHistory.Build(files.Account, restored, start, files.Now);
         Assert.Equal(expected.Points, actual.Points); Assert.Equal(expected.Events, actual.Events);
         Assert.Contains(actual.Events, e => e.At == due && e.Kind == HistoryEventKind.ScheduledRefresh);
-        Assert.Contains(actual.Events, e => e.At == expiry && e.Kind == HistoryEventKind.ReportedExpiration);
+        Assert.Contains(actual.Events, e => e.At == expiry && e.Kind == HistoryEventKind.EarnedResetExpiration);
         Assert.True(actual.Points[^1].StartsSegment);
     }
 

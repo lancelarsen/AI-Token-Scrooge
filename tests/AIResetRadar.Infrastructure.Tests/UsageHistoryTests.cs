@@ -177,7 +177,8 @@ public class UsageHistoryTests
         };
         var result = UsageHistory.Build(OpenAi, records, Start, Start.AddMinutes(7));
         var marker = Assert.Single(result.Events);
-        Assert.Equal(HistoryEventKind.ReportedExpiration, marker.Kind);
+        Assert.Equal(HistoryEventKind.EarnedResetExpiration, marker.Kind);
+        Assert.Equal("Reset Expiration", marker.EventLabel);
         Assert.Contains("Reported", marker.Detail);
         Assert.Equal(new decimal[] { 60, 59, 58 }, result.Points.Select(p => p.RemainingPercent));
         Assert.All(result.Points, p => Assert.Null(p.ReplenishedFrom));

@@ -8,6 +8,13 @@ public class AccountLifecycleTests
         var result = ReconnectPolicy.Accept(Original, Original with { Enabled = true, CredentialId = "new-profile" });
         Assert.False(result.Enabled); Assert.Equal(Original.Id, result.Id); Assert.Equal("new-profile", result.CredentialId);
     }
+    [Fact] public void ReconnectKeepsCustomHistoryColorWithNewCredentials()
+    {
+        var result = ReconnectPolicy.Accept(Original with { LineColor = "#112233" },
+            Original with { CredentialId = "new-profile" });
+        Assert.Equal("#112233", result.LineColor);
+        Assert.Equal("new-profile", result.CredentialId);
+    }
     [Fact] public void DifferentIdentityCannotReplaceTheOriginalConnection() =>
         Assert.Throws<InvalidDataException>(() => ReconnectPolicy.Accept(Original, Original with { Subject = "other" }));
     [Fact] public void ResultsFromBeforeReconnectOrPauseCannotAttach()

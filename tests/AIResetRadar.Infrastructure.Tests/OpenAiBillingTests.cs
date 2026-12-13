@@ -178,7 +178,9 @@ public sealed class OpenAiBillingTests
         Assert.Equal(Now.AddHours(1), RefreshSchedule.AfterSuccess(snapshot, Account, Now.AddMinutes(59)));
         var history = UsageHistory.Build(Account, [snapshot], Now.AddSeconds(-1), Now.AddHours(2));
         Assert.Single(history.Points);
-        Assert.Equal(HistoryEventKind.ReportedExpiration, Assert.Single(history.Events).Kind);
+        var expiration = Assert.Single(history.Events);
+        Assert.Equal(HistoryEventKind.ApiCreditExpiration, expiration.Kind);
+        Assert.Equal("API Credit Expiration", expiration.EventLabel);
     }
 
     [Fact]

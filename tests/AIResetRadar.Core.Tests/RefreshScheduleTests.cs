@@ -7,6 +7,13 @@ public class RefreshScheduleTests
     static QuotaSnapshot Snapshot(DateTimeOffset reset, ResetReserve? reserve = null) => new("a", "subject", "scope", Now,
         [new("weekly", "Weekly", UsageUnit.Percent, 80, 100, reset)], reserve);
 
+    [Theory]
+    [InlineData(1800, 60)]
+    [InlineData(20, 20)]
+    [InlineData(-1, -1)]
+    public void FailedSaveRetriesWithinOneMinuteWithoutDelayingEarlierBoundary(int scheduled, int expected) =>
+        Assert.Equal(Now.AddSeconds(expected), RefreshSchedule.AfterSaveFailure(Now.AddSeconds(scheduled), Now));
+
     [Fact] public void KnownResetInterruptsOrdinaryPollingInterval() =>
         Assert.Equal(Now.AddSeconds(20), RefreshSchedule.AfterSuccess(Snapshot(Now.AddSeconds(20)), Account(minutes: 60), Now));
     [Fact] public void EarnedResetExpiryInterruptsOrdinaryPollingInterval() =>

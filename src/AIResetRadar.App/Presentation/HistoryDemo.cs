@@ -21,7 +21,8 @@ public static class HistoryDemo
                 ? account.Provider == "GitHub Copilot" ? next.AddMonths(-1) : next.AddDays(-7)
                 : (DateTimeOffset?)null;
             if (refreshAt <= start || refreshAt >= now) refreshAt = null;
-            var expiryAt = account.Provider == "OpenAI" && index == 0 ? start.AddDays(4.25) : (DateTimeOffset?)null;
+            var expiryAt = start.AddDays(4.25);
+            var showReset = account.Provider == "OpenAI" && !result.Any(s => s.Account.Provider == "OpenAI");
             var startRemaining = Math.Min(99, Math.Max(78 - index * 4, endRemaining + 35));
             var restoredRemaining = Math.Min(99, Math.Max(endRemaining, index % 2 == 0 ? 91 : 96));
             var records = new List<QuotaSnapshot>();
@@ -59,10 +60,13 @@ public static class HistoryDemo
                 remaining = at == now ? endRemaining : decimal.Round(Math.Clamp(remaining, 0, 100), account.Provider == "GitHub Copilot" ? 1 : 0);
                 var used = window.Unit == UsageUnit.Percent ? 100 - remaining : window.Limit * (100 - remaining) / 100;
                 var period = window with { Used = used, ResetsAt = refreshAt is { } r && at < r ? r : window.ResetsAt };
-                var credits = expiryAt is { } expiry && at <= expiry
-                    ? new ResetReserve(1, [new($"demo-history-expiry:{account.Id}", "available", expiry)])
+                var credits = showReset && at <= expiryAt
+                    ? new ResetReserve(1, [new($"demo-history-expiry:{account.Id}", "available", expiryAt)])
                     : null;
                 records.Add(current with { ObservedAt = at, ProviderDataAt = at, Windows = [period], Reserve = credits,
+                    ApiCreditGrants = account.Provider == "OpenAI API" && at < expiryAt
+                        ? [.. current.ApiCreditGrants ?? [], new("demo-expired-grant", 5m, expiryAt)]
+                        : current.ApiCreditGrants,
                     Health = SourceHealth.Demo, Message = "Demo History" });
             }
             result.Add(UsageHistory.Build(account, records, start, now, TimeSpan.FromMinutes(5)));

@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using System.Security.Cryptography;
 using System.Text.Json;
 using AIResetRadar.Core;
 
@@ -83,13 +84,50 @@ public static class UpdateInstallation
         if (ActiveVersion(root) is { } active && BuildVersion.TryParse(active, out var current) && next.CompareTo(current) <= 0)
             throw new InvalidDataException("Update is no longer newer.");
         var destination = UpdatePackage.Child(root, "Versions/" + version);
-        if (Directory.Exists(destination)) throw new IOException("Version directory already exists.");
         UpdatePackage.RequireOrdinaryPath(readyDirectory);
-        Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
-        Directory.Move(readyDirectory, destination);
+        if (Directory.Exists(destination))
+        {
+            // A previous attempt may have moved the files but failed to replace the pointer.
+            // Only reuse an exact match for the package the helper just verified and extracted.
+            RequireMatchingPackage(readyDirectory, destination);
+        }
+        else
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+            Directory.Move(readyDirectory, destination);
+        }
         var pending = UpdatePackage.Child(root, "current-version.pending");
         File.WriteAllText(pending, version);
         File.Move(pending, UpdatePackage.Child(root, "current-version.txt"), overwrite: true);
+    }
+
+    static void RequireMatchingPackage(string readyDirectory, string destination)
+    {
+        const string mismatch = "Existing version directory does not match the verified package.";
+        var pending = new Stack<(string Ready, string Installed)>();
+        pending.Push((readyDirectory, destination));
+        while (pending.TryPop(out var pair))
+        {
+            var expected = Directory.EnumerateFileSystemEntries(pair.Ready)
+                .ToDictionary(path => Path.GetFileName(path), StringComparer.Ordinal);
+            foreach (var entry in Directory.EnumerateFileSystemEntries(pair.Installed))
+            {
+                if (!expected.Remove(Path.GetFileName(entry), out var source)) throw new IOException(mismatch);
+                UpdatePackage.RequireOrdinaryPath(entry);
+                UpdatePackage.RequireOrdinaryPath(source);
+                if (Directory.Exists(source) != Directory.Exists(entry)) throw new IOException(mismatch);
+                if (Directory.Exists(source))
+                {
+                    pending.Push((source, entry));
+                    continue;
+                }
+                using var ready = File.OpenRead(source);
+                using var existing = File.OpenRead(entry);
+                if (ready.Length != existing.Length || !SHA256.HashData(ready).AsSpan().SequenceEqual(SHA256.HashData(existing)))
+                    throw new IOException(mismatch);
+            }
+            if (expected.Count != 0) throw new IOException(mismatch);
+        }
     }
 
     public static void RemoveOwnedTree(string root, string path)

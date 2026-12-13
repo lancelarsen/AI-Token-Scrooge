@@ -2,6 +2,12 @@ namespace AIResetRadar.Core;
 
 public static class RefreshSchedule
 {
+    public static DateTimeOffset AfterSaveFailure(DateTimeOffset scheduled, DateTimeOffset now)
+    {
+        var retry = now.AddMinutes(1);
+        return scheduled < retry ? scheduled : retry;
+    }
+
     public static DateTimeOffset AfterSuccess(QuotaSnapshot snapshot, ProviderAccount account, DateTimeOffset now)
     {
         var next = now.AddMinutes(account.EffectivePollingMinutes);
