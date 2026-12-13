@@ -14,7 +14,8 @@ internal static class ResetCountdown
     // Offset the enlarged clock within its existing slot to align its visible left edge.
     internal static double IconOffsetX(bool isExpiry) => isExpiry ? 1 : 0;
     internal static string Glyph(bool isExpiry) => isExpiry ? "\uE823" : "\uE72C";
-    internal static string TextColor(bool isExpiry) => isExpiry ? ExpiryColor : Color;
+    internal static bool IsEarnedResetExpiry(string? windowId, bool isExpiry) => isExpiry && windowId != "openai-api/credits";
+    internal static string AccentColor(bool isEarnedResetExpiry) => isEarnedResetExpiry ? ExpiryColor : Color;
     internal const string DateColor = "#BEC1D2";
 
     internal static (DateTimeOffset? At, bool IsExpiry) Select(QuotaRow row, DateTimeOffset now)

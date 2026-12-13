@@ -170,9 +170,14 @@ public sealed class OpenAiBillingTests
         var snapshot = OpenAiBilling.Snapshot(Account, OpenAiBilling.Read(Identity, Account.Scope, Payload(), Now), Now);
         var row = new QuotaRow(Account, snapshot, snapshot.Windows[0]);
         Assert.Equal((Now.AddHours(1), true), ResetCountdown.Select(row, Now));
+        Assert.Equal(ResetCountdown.Color, ResetCountdown.AccentColor(
+            ResetCountdown.IsEarnedResetExpiry(row.Window.Id, isExpiry: true)));
         var dashboard = new DashboardState(); dashboard.Accounts.Add(Account); dashboard.Snapshots[Account.Id] = snapshot;
         var item = Assert.Single(dashboard.Events(Now));
         Assert.False(item.IsEarnedResetExpiry);
+        Assert.Equal(ResetCountdown.Color, ResetCountdown.AccentColor(item.IsEarnedResetExpiry));
+        Assert.Equal(ResetCountdown.ExpiryColor, ResetCountdown.AccentColor(
+            ResetCountdown.IsEarnedResetExpiry(null, isExpiry: true)));
         Assert.True(item.IsExpiry); Assert.Equal("API Credits Expire", item.Title);
         Assert.Equal("openai-api/credits", item.WindowId);
         Assert.Equal(Now.AddHours(1), RefreshSchedule.AfterSuccess(snapshot, Account, Now.AddMinutes(59)));

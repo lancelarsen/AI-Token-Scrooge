@@ -21,6 +21,7 @@ public sealed class QuotaRowView : Border
     public void UpdateClock(DateTimeOffset now)
     {
         var selected = ResetCountdown.Select(row, now);
+        var isEarnedResetExpiry = ResetCountdown.IsEarnedResetExpiry(row.Window.Id, selected.IsExpiry);
         reset.IsVisible = selected.At.HasValue;
         if (wideLayout == false) Grid.SetColumnSpan(quota, reset.IsVisible ? 1 : 2);
         if (selected != deadline)
@@ -31,7 +32,7 @@ public sealed class QuotaRowView : Border
             resetIcon.TranslationX = ResetCountdown.IconOffsetX(deadline.IsExpiry);
             resetIcon.Scale = ResetCountdown.IconScale(deadline.IsExpiry);
             resetIcon.Text = ResetCountdown.Glyph(deadline.IsExpiry);
-            countdown.TextColor = Color.FromArgb(ResetCountdown.TextColor(deadline.IsExpiry));
+            countdown.TextColor = Color.FromArgb(ResetCountdown.AccentColor(isEarnedResetExpiry));
             ToolTipProperties.SetText(reset, kind);
             SemanticProperties.SetDescription(reset, $"{kind}, {exactReset.Text}");
         }
@@ -39,7 +40,7 @@ public sealed class QuotaRowView : Border
         countdown.Text = selected.IsExpiry && at <= now ? "Expired - Checking" : ResetCountdown.Label(at, now);
         var severity = alertSettings.CapacityAlertsEnabled(row.Account.Id, row.Window.Id)
             ? TimedReminder.Due(alertSettings.EffectiveRefreshReminders, at, now)?.Severity : null;
-        resetIcon.TextColor = Color.FromArgb(selected.IsExpiry ? ResetCountdown.ExpiryColor : severity switch
+        resetIcon.TextColor = Color.FromArgb(isEarnedResetExpiry ? ResetCountdown.ExpiryColor : severity switch
         {
             ReminderSeverity.Critical => "#F05B69", ReminderSeverity.Warning => "#F2C94C",
             ReminderSeverity.Info => "#58A6FF", _ => "#B5A0F4"

@@ -9,11 +9,11 @@ public static class ImmediateToolTip
 {
     public static void Attach(View view, string text) => Attach(view, () => new ToolTip { Content = text });
 
-    public static void AttachReset(View view, string context, DateTimeOffset at, TimeZoneInfo zone, bool isExpiry)
+    public static void AttachReset(View view, string context, DateTimeOffset at, TimeZoneInfo zone, bool isExpiry, bool isEarnedResetExpiry)
     {
         Attach(view, () =>
         {
-            var accent = Brush(Presentation.ResetCountdown.TextColor(isExpiry));
+            var accent = Brush(Presentation.ResetCountdown.AccentColor(isEarnedResetExpiry));
             var countdown = new TextBlock { FontSize = Presentation.ResetCountdown.Size,
                 FontFamily = new Microsoft.UI.Xaml.Media.FontFamily("Segoe UI Semibold"),
                 Foreground = accent };
