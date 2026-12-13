@@ -1,0 +1,121 @@
+{
+  "canonicalBundleDigest": "f2edf0956729948da321aa87ed434c49b66eeb464e37705f6c691d9fcf72f34c",
+  "dependencies": [
+    {
+      "contentDigest": "7ab53d7bc50ac55f4156dc3e7053c2bebfeaf6e1314292fca39a680b9ed19ac7",
+      "fileCount": 12,
+      "id": "12d66dd0860c0b331ddd3fd1c5dc70a6479cf11a69b715d8df446bf3a04295c6",
+      "name": "json-schema-traverse",
+      "totalBytes": 22220,
+      "version": "1.0.0"
+    },
+    {
+      "contentDigest": "90269bda561ef9087742e8a8f689f5bf5bcb2144b2b84f6dcb8e8bf3c9f1c219",
+      "fileCount": 47,
+      "id": "4bacd834264051493914b35666c4a24a2cd6efba0b0b84ba65e232efc0a6cca6",
+      "name": "fast-uri",
+      "totalBytes": 241202,
+      "version": "3.1.9"
+    },
+    {
+      "contentDigest": "386c5196bcf7576047b002985f520b7c539b1ec9655112de026a5aa72caa9913",
+      "fileCount": 4,
+      "id": "bb0ff05787eecdd4d987234775649d9ecad7bce99fc83d156df5a594093e9af4",
+      "name": "require-from-string",
+      "totalBytes": 3422,
+      "version": "2.0.2"
+    },
+    {
+      "contentDigest": "5c68661f0ee0af1d30a02b1701222e4835ac73742ca2472b4a8450b7213b66e5",
+      "fileCount": 466,
+      "id": "df8f1cc3c71b471ea4f097075946cedc3ac8e99fd01a658f466ec7a63a9d98de",
+      "name": "ajv",
+      "totalBytes": 1033496,
+      "version": "8.20.0"
+    },
+    {
+      "contentDigest": "938a69631e0d1050db4fa7ab9ade43b6b5b888ab164222595f98ea854a31dd1c",
+      "fileCount": 11,
+      "id": "e0a409a91d69a535dfc66c84d0682573629a0448379898282ab9ea67d22fb43e",
+      "name": "fast-deep-equal",
+      "totalBytes": 12966,
+      "version": "3.1.3"
+    },
+    {
+      "contentDigest": "0c0d47fde223bf53004787e9183977a411911844d488dab2a8d69844c19e6bd1",
+      "fileCount": 15,
+      "id": "efbd567a79464ee446e703fe5a3d29220cf52ddf5e39695a49866eee519ea5b5",
+      "name": "ajv-formats",
+      "totalBytes": 56763,
+      "version": "3.0.1"
+    },
+    {
+      "contentDigest": "004c726385249ec157b46cd6b97532627826beb99780f8989e7d56dccc68be97",
+      "fileCount": 6,
+      "id": "f94b036faefa80366b4870293a165d85498815289ecaca3526844e554e445fe0",
+      "name": "ignore",
+      "totalBytes": 133665,
+      "version": "7.0.16"
+    }
+  ],
+  "digest": "0621e986c08faeecd2c1623ee0e5cadbbf0a49faede41e3f5d0e319eafcef204",
+  "manifestPolicyVersion": 1,
+  "package": {
+    "contentDigest": "fe64fd9d287d304a981a087c8f0a896e866a8a0e2445de9205358fd374910f35",
+    "entrypoint": "dist/packages/cli/src/main.js",
+    "fileCount": 510,
+    "name": "thoth-workspace",
+    "totalBytes": 3783073,
+    "version": "2026.1206.3"
+  },
+  "recordType": "helper-pin",
+  "resolutions": [
+    {
+      "from": "df8f1cc3c71b471ea4f097075946cedc3ac8e99fd01a658f466ec7a63a9d98de",
+      "name": "fast-deep-equal",
+      "to": "e0a409a91d69a535dfc66c84d0682573629a0448379898282ab9ea67d22fb43e"
+    },
+    {
+      "from": "df8f1cc3c71b471ea4f097075946cedc3ac8e99fd01a658f466ec7a63a9d98de",
+      "name": "fast-uri",
+      "to": "4bacd834264051493914b35666c4a24a2cd6efba0b0b84ba65e232efc0a6cca6"
+    },
+    {
+      "from": "df8f1cc3c71b471ea4f097075946cedc3ac8e99fd01a658f466ec7a63a9d98de",
+      "name": "json-schema-traverse",
+      "to": "12d66dd0860c0b331ddd3fd1c5dc70a6479cf11a69b715d8df446bf3a04295c6"
+    },
+    {
+      "from": "df8f1cc3c71b471ea4f097075946cedc3ac8e99fd01a658f466ec7a63a9d98de",
+      "name": "require-from-string",
+      "to": "bb0ff05787eecdd4d987234775649d9ecad7bce99fc83d156df5a594093e9af4"
+    },
+    {
+      "from": "efbd567a79464ee446e703fe5a3d29220cf52ddf5e39695a49866eee519ea5b5",
+      "name": "ajv",
+      "to": "df8f1cc3c71b471ea4f097075946cedc3ac8e99fd01a658f466ec7a63a9d98de"
+    },
+    {
+      "from": "helper",
+      "name": "ajv",
+      "to": "df8f1cc3c71b471ea4f097075946cedc3ac8e99fd01a658f466ec7a63a9d98de"
+    },
+    {
+      "from": "helper",
+      "name": "ajv-formats",
+      "to": "efbd567a79464ee446e703fe5a3d29220cf52ddf5e39695a49866eee519ea5b5"
+    },
+    {
+      "from": "helper",
+      "name": "ignore",
+      "to": "f94b036faefa80366b4870293a165d85498815289ecaca3526844e554e445fe0"
+    }
+  ],
+  "runtime": {
+    "arch": "x64",
+    "executableSha256": "86fc4785327db5f5c7558dc6156c543b433c313e813a222e088086222ab4afa6",
+    "nodeVersion": "24.22.3",
+    "platform": "win32"
+  },
+  "schemaVersion": 1
+}

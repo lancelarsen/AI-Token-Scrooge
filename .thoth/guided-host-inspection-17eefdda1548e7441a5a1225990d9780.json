@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "recordType": "input-capture",
+  "captureId": "guided-host-inspection-17eefdda1548e7441a5a1225990d9780",
+  "projectId": "project-96080ad11f8061e26a80c645",
+  "scopeDirectory": ".",
+  "decisionKey": "guided-host-inspection",
+  "text": "This Codex session exposes collaboration.spawn_agent, send_message and wait_agent for charter-based delegation subject to host authorization and concurrency limits. No specialist has been launched for this inspection.",
+  "capturedAt": "2026-12-13T01:48:48.680Z",
+  "occurredAt": null,
+  "origin": "delegated-context",
+  "nativeLocator": null,
+  "gaps": [
+    "Agent-authored summary of accessible context. Original message identity and time are unavailable."
+  ]
+}

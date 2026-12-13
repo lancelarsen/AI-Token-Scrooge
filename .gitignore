@@ -21,3 +21,6 @@ Profiles/
 ClaudeProfiles/
 DevinProfiles/
 DevinTrials/
+
+# Private Thoth workspace state
+/.thoth/local/

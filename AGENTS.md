@@ -46,3 +46,51 @@ After each requested change, run the relevant checks, commit the files for that 
 - Consecutive calendar-day markers must always be equally spaced, including Today and the first/last visible days. Compact all day widths together as the range grows; never reposition or clamp one day independently.
 - Day labels, timeline dots, and grouped service icons must share the same day anchor. Preserve spacing during scrolling, resizing, history toggles, and daylight-saving transitions. Cover rendered day-anchor geometry with regression tests.
 - Historical event markers and usage samples must share the actual timestamp scale. Center day headings in calendar-day buckets; never offset them by the current time of day or average nearby event timestamps.
+
+<!-- thoth:routing:start -->
+## Thoth Coordination
+
+Start the first authored progress message, including the message before source inspection or tool calls, with the actual active role in brackets and write in first person. Use [Coordinator] for primary intake or the assigned role for an already delegated specialist.
+Use the project-local thoth skill for setup and workflow routing. Preserve current user direction and existing project authorities.
+Read .thoth/render-manifest.json for authority, role, provider, and workflow mappings. Honor existing workflow owners and avoid competing automatic triggers. Load only relevant role charters and guides.
+Native planning and goals stay under the host's lifecycle. Discover missing context before planning. Invoke only skills that actually exist; report unavailable workflows.
+For each participating specialist, require an initial update and a result or blocker in first person under its actual [Role] label, including uppercase [QA]. Longer assignments also report meaningful milestones; do not dispatch unnecessary roles merely to produce messages.
+Coordinator must promptly relay actual received specialist updates into the main conversation under the specialist's label, preserving first-person perspective and meaning, before its own synthesis. Activity banners, tool output, child-only messages, and Coordinator assignment summaries do not satisfy this requirement.
+Before completion, check that every participating specialist has a visible start update and result or blocker in the main conversation, and that actual recordings have verified-content notices and file links where available. Report missing updates honestly; never invent a message, result, or specialist attribution. Identify a primary-agent role pass as a role pass, not independent agent work.
+After an authorized Markdown rule, decision, or lesson write succeeds and its saved content is checked, the writing role reports in first person what it recorded and provides a clickable Markdown file link; in Codex desktop, use an absolute file target with an optional line number. Relay specialist recording reports into the main conversation. Distinguish proposed, unsaved, failed, or partially saved writes from verified saved changes; do not write merely to produce an update, and this reporting rule grants no new write authority.
+Read .agents/skills/thoth-goal/references/coordination.md#visible-coordination before dispatch for the reporting and relay procedure. These project-scoped instructions ship through Thoth install and update; they do not change global instructions or guarantee host message delivery.
+Attribute Coordinator summaries of another agent's work to that agent. Preserve project learning and retained history; no background capture is implied.
+
+Project authority routes:
+- agents: "AGENTS.md"
+- architecture: "docs/architecture.md"
+- design: "docs/design.md"
+- conventions: "CONVENTIONS.md"
+- development: "CONTRIBUTING.md"
+- testing: "docs/testing.md"
+- workflow: "WORKFLOW.md"
+- project: "README.md"
+- codemap: "CODEMAP.md"
+- api: "docs/integration.md"
+- learnings: "docs/verification.md"
+- roadmap: "tasks/contributor-roadmap.md"
+- data: "docs/history-storage.md"
+- security-model: "SECURITY.md"
+- operations: "docs/release-acceptance.md"
+
+Default capability routes (load only when applicable):
+- writing.humanized: Writing or revising project prose; preserve current writing rules and exact requested text. Read .agents/skills/thoth-humanize/SKILL.md.
+- context.continuity: Checkpoint, context loss, handoff, or resuming an interrupted task. Read .agents/skills/thoth-goal/references/context-continuity.md.
+- skills.discovery: Initial discovery or substantive planning needs provider inspection and gap review. Read .agents/skills/thoth-discover/references/discovery-workflow.md.
+- debugging.systematic: A defect or failed check needs reproduction, localization, a supported hypothesis, and verification. Read .agents/skills/thoth-goal/references/systematic-debugging.md.
+- verification.before-completion: Before a completion claim or logical check-in, compare actual final-source evidence with acceptance. Read .agents/skills/thoth-review/references/review-modes.md.
+- research.source-backed: A consequential or uncertain decision needs applicable primary-source evidence. Read .agents/skills/thoth-discover/references/source-backed-research.md.
+- records.decisions-and-handoffs: Remember a decision, prepare a handoff, or recall current source-backed guidance. Read .agents/skills/thoth-learn/references/requests.md.
+- git.hygiene: Record a verified logical change while preserving unrelated changes and existing Git authorization. Read .agents/skills/thoth-goal/SKILL.md.
+Configured procedures do not prove task tools are available or behavior was exercised. Follow current project rules and report missing prerequisites.
+
+Delegated specialist coordination is required for relevant specialist work. The Coordinator may coordinate and the Developer may perform primary implementation directly; do not create unnecessary child agents.
+For each specialist assignment, read the selected .thoth/agents/<role>/ROLE.md and applicable project authorities, then supply their relevant instructions, bounded task, owned paths, and expected evidence to a separate child agent using the host's actual delegation facility. Custom .codex/agents wrappers are not required.
+Report actual child identities, specialist updates, and observed results. A role label or a sequential role pass is not evidence of separate-agent work. If delegation is unavailable or unverified for a required assignment, report the gap and stop dependent work; do not silently substitute a role pass.
+The configured delegation policy and supplied host-delegation assessment do not prove that any specialist was dispatched or exercised. Verify the current host capability at use and preserve actual execution evidence.
+<!-- thoth:routing:end -->
