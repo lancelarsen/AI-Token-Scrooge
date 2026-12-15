@@ -1,0 +1,1342 @@
+{
+  "acceptedReleases": [
+    {
+      "catalogDigest": null,
+      "helperPinDigest": "0621e986c08faeecd2c1623ee0e5cadbbf0a49faede41e3f5d0e319eafcef204",
+      "version": "2026.1206.3"
+    },
+    {
+      "catalogDigest": "00a3191f80035acc5c518f07d69c6810c4538c6577d80eebe32bde21804bde18",
+      "helperPinDigest": "c9711d07aa60e1ef24149d230f8b49037410370960d821fae6d2ac1a630da62d",
+      "version": "2026.1215.2"
+    }
+  ],
+  "assets": [
+    {
+      "id": "agents/architect/CHECKLISTS.md",
+      "moduleId": "role.architect",
+      "ownership": "managed",
+      "path": ".thoth/agents/architect/CHECKLISTS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "fcf02112e015154b68a7dc8d801675a1214070c4b2546fa8c42d0897f437035d"
+    },
+    {
+      "id": "agents/architect/GUIDANCE.md",
+      "moduleId": "role.architect",
+      "ownership": "managed",
+      "path": ".thoth/agents/architect/GUIDANCE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "e716b0fb5f9028cd0989f8fd2aeafa1510b3b41289025951b65e1664a9c320ff"
+    },
+    {
+      "id": "agents/architect/ROLE.md",
+      "moduleId": "role.architect",
+      "ownership": "managed",
+      "path": ".thoth/agents/architect/ROLE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "caf8b05463eae03ef82b3eb96346ba505ec14256766f69c30f3e1a8fae9e7605"
+    },
+    {
+      "id": "agents/architect/SKILLS.md",
+      "moduleId": "role.architect",
+      "ownership": "managed",
+      "path": ".thoth/agents/architect/SKILLS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "3c85d4385fedc1822290d9e8729740d20fc0f088c1af7dd7cb9261947bf5ba0e"
+    },
+    {
+      "id": "agents/coordinator/CHECKLISTS.md",
+      "moduleId": "role.coordinator",
+      "ownership": "managed",
+      "path": ".thoth/agents/coordinator/CHECKLISTS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "f3cde4c8d77e52205c550d70cf543135d5bc1e7bfd195e35275db91d5726111c"
+    },
+    {
+      "id": "agents/coordinator/GUIDANCE.md",
+      "moduleId": "role.coordinator",
+      "ownership": "managed",
+      "path": ".thoth/agents/coordinator/GUIDANCE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "237418d67beddd0f4afdaf9577660eea43d609b6d6792537dcb6291fc7f82697"
+    },
+    {
+      "id": "agents/coordinator/ROLE.md",
+      "moduleId": "role.coordinator",
+      "ownership": "managed",
+      "path": ".thoth/agents/coordinator/ROLE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "fafd1ca360faa3367f4d694e0f583966767d7671db6ef9d1e315f398acdb3010"
+    },
+    {
+      "id": "agents/coordinator/SKILLS.md",
+      "moduleId": "role.coordinator",
+      "ownership": "managed",
+      "path": ".thoth/agents/coordinator/SKILLS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "92d379d9d91a0a340d00795a4d9a58a84b30c854fc5e59b56765b4c926a4e905"
+    },
+    {
+      "id": "agents/designer/CHECKLISTS.md",
+      "moduleId": "role.designer",
+      "ownership": "managed",
+      "path": ".thoth/agents/designer/CHECKLISTS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "c0261838a23330ee4e99654b6e79b62123862036c2d43eb7cd8e15c93be9d875"
+    },
+    {
+      "id": "agents/designer/GUIDANCE.md",
+      "moduleId": "role.designer",
+      "ownership": "managed",
+      "path": ".thoth/agents/designer/GUIDANCE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "a34c03454d1bc6ebac9f81df94460b324819f05380388cb1713186b0288d2221"
+    },
+    {
+      "id": "agents/designer/ROLE.md",
+      "moduleId": "role.designer",
+      "ownership": "managed",
+      "path": ".thoth/agents/designer/ROLE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "fa7ec07ab4bc949a3792d46eccd7326336ea84c584167c5292777161bcdfe0d7"
+    },
+    {
+      "id": "agents/designer/SKILLS.md",
+      "moduleId": "role.designer",
+      "ownership": "managed",
+      "path": ".thoth/agents/designer/SKILLS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "85869ebe112334c4371c2581cd4789e5b16cb32ea2ee7bf9e442cfe121a89bd3"
+    },
+    {
+      "id": "agents/developer/CHECKLISTS.md",
+      "moduleId": "role.developer",
+      "ownership": "managed",
+      "path": ".thoth/agents/developer/CHECKLISTS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "575a127af0ece69527ba4a906e4e0dd05588f0c7b066eb3b17ba21aea56997d7"
+    },
+    {
+      "id": "agents/developer/GUIDANCE.md",
+      "moduleId": "role.developer",
+      "ownership": "managed",
+      "path": ".thoth/agents/developer/GUIDANCE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "56b19d78a866a632f929af7d4a2edf7114442b5e39fce4d80188b6628c4f54b9"
+    },
+    {
+      "id": "agents/developer/ROLE.md",
+      "moduleId": "role.developer",
+      "ownership": "managed",
+      "path": ".thoth/agents/developer/ROLE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "621798dc948f7d3c689b2f1422ba2868adf772d8bf9f38a9201c437a710ddeb2"
+    },
+    {
+      "id": "agents/developer/SKILLS.md",
+      "moduleId": "role.developer",
+      "ownership": "managed",
+      "path": ".thoth/agents/developer/SKILLS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "a6d4996863042318f020665cc8081203a30ba4f39513182ec8477deeeb30189f"
+    },
+    {
+      "id": "agents/documentation/CHECKLISTS.md",
+      "moduleId": "role.documentation",
+      "ownership": "managed",
+      "path": ".thoth/agents/documentation/CHECKLISTS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "61c30b8492c28c86ef6ac69f5a8ab88787c17cd238a29132d311ddb0790fdcdd"
+    },
+    {
+      "id": "agents/documentation/GUIDANCE.md",
+      "moduleId": "role.documentation",
+      "ownership": "managed",
+      "path": ".thoth/agents/documentation/GUIDANCE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "99802dca91dccd4caec93f529f8a847056157580ac4d3fdd145a592fb57d6645"
+    },
+    {
+      "id": "agents/documentation/ROLE.md",
+      "moduleId": "role.documentation",
+      "ownership": "managed",
+      "path": ".thoth/agents/documentation/ROLE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "8c6ebf8af034afe86590cb237f7166d55c4ac76f866cc0cd7f78c622dbca4f28"
+    },
+    {
+      "id": "agents/documentation/SKILLS.md",
+      "moduleId": "role.documentation",
+      "ownership": "managed",
+      "path": ".thoth/agents/documentation/SKILLS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "0c3450111fff9abf64232b3199e9577041707df839dcd123cca58e9499139745"
+    },
+    {
+      "id": "agents/gatekeeper/CHECKLISTS.md",
+      "moduleId": "role.gatekeeper",
+      "ownership": "managed",
+      "path": ".thoth/agents/gatekeeper/CHECKLISTS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "290f7ca4454d18f5e23785afbc56e99022706ff863c93142ab9d709ea26bc5ea"
+    },
+    {
+      "id": "agents/gatekeeper/GUIDANCE.md",
+      "moduleId": "role.gatekeeper",
+      "ownership": "managed",
+      "path": ".thoth/agents/gatekeeper/GUIDANCE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "aaec8e52c0e4ee00d3c570b96550a82f475694561603033164e4cf81b8229735"
+    },
+    {
+      "id": "agents/gatekeeper/ROLE.md",
+      "moduleId": "role.gatekeeper",
+      "ownership": "managed",
+      "path": ".thoth/agents/gatekeeper/ROLE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "6e4a0062a3aa3a610c884afd89cedee556081e44e4bd9832edbeb55ff553953b"
+    },
+    {
+      "id": "agents/gatekeeper/SKILLS.md",
+      "moduleId": "role.gatekeeper",
+      "ownership": "managed",
+      "path": ".thoth/agents/gatekeeper/SKILLS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "acac096db968f964018b7b266256bb389a3928d1935ff258cde360e79f806ead"
+    },
+    {
+      "id": "agents/qa/CHECKLISTS.md",
+      "moduleId": "role.qa",
+      "ownership": "managed",
+      "path": ".thoth/agents/qa/CHECKLISTS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "08c21d046b55552e1b9c97340a79a5c5913398145de92139cd2b493832d80e1a"
+    },
+    {
+      "id": "agents/qa/GUIDANCE.md",
+      "moduleId": "role.qa",
+      "ownership": "managed",
+      "path": ".thoth/agents/qa/GUIDANCE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "2ffaee5e258ee9d7354b25a77c9ee07692df6aeca1581e7422531a643dcf01bc"
+    },
+    {
+      "id": "agents/qa/ROLE.md",
+      "moduleId": "role.qa",
+      "ownership": "managed",
+      "path": ".thoth/agents/qa/ROLE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "982caa438369a8d5661671b9e51601f3035a6fa4a14b37ed4422e440c16babc1"
+    },
+    {
+      "id": "agents/qa/SKILLS.md",
+      "moduleId": "role.qa",
+      "ownership": "managed",
+      "path": ".thoth/agents/qa/SKILLS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "3fcc5707ed9b91c8a687704d571e80f580635a7e2ad18516899c4b21e7e0c0b2"
+    },
+    {
+      "id": "agents/researcher/CHECKLISTS.md",
+      "moduleId": "role.researcher",
+      "ownership": "managed",
+      "path": ".thoth/agents/researcher/CHECKLISTS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "55c54693cc57664dada7e75e98d57799b6eb2ea37030d20dc2a31e4287f84dcd"
+    },
+    {
+      "id": "agents/researcher/GUIDANCE.md",
+      "moduleId": "role.researcher",
+      "ownership": "managed",
+      "path": ".thoth/agents/researcher/GUIDANCE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "9db57753b2f739b63701c74c989846b36ecca4924415e6f2a4a9a8d60ddbad91"
+    },
+    {
+      "id": "agents/researcher/ROLE.md",
+      "moduleId": "role.researcher",
+      "ownership": "managed",
+      "path": ".thoth/agents/researcher/ROLE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "e8c06023ae0bfca3adb8a24304d182e4916cd0c71eb41971b0440c8c4087e968"
+    },
+    {
+      "id": "agents/researcher/SKILLS.md",
+      "moduleId": "role.researcher",
+      "ownership": "managed",
+      "path": ".thoth/agents/researcher/SKILLS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "1110fc00e2f6eecf8e2572b6dc914ed81026ea5c1e32f7945b8e272bf35304dc"
+    },
+    {
+      "id": "agents/sage/CHECKLISTS.md",
+      "moduleId": "role.sage",
+      "ownership": "managed",
+      "path": ".thoth/agents/sage/CHECKLISTS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "85a33897b37813d95f4aaf9f64787a5030da2bf7b16a64b27e5e05aec160ccb9"
+    },
+    {
+      "id": "agents/sage/GUIDANCE.md",
+      "moduleId": "role.sage",
+      "ownership": "managed",
+      "path": ".thoth/agents/sage/GUIDANCE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "fa13bb5cf8b835f78a5156abd2578b6b94317bc7fd8206fc7c80c87704b9a1c8"
+    },
+    {
+      "id": "agents/sage/ROLE.md",
+      "moduleId": "role.sage",
+      "ownership": "managed",
+      "path": ".thoth/agents/sage/ROLE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "8655c638cc664c8f07016e45e5d2395d2031b117f1d6ca54f172aaffd0a6e9bd"
+    },
+    {
+      "id": "agents/sage/SKILLS.md",
+      "moduleId": "role.sage",
+      "ownership": "managed",
+      "path": ".thoth/agents/sage/SKILLS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "649e1d4604822f1c64af526c461bddcde48300fc8483687cda9e68f3d797c8b0"
+    },
+    {
+      "id": "agents/scribe/CHECKLISTS.md",
+      "moduleId": "role.scribe",
+      "ownership": "managed",
+      "path": ".thoth/agents/scribe/CHECKLISTS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "a77f712af3501e575669b22a2cbf3e220212b3e3da208769b220fdc7d12aa14e"
+    },
+    {
+      "id": "agents/scribe/GUIDANCE.md",
+      "moduleId": "role.scribe",
+      "ownership": "managed",
+      "path": ".thoth/agents/scribe/GUIDANCE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "9533cc61d41d3d116c2b6f5818ce7a43ccceef44ccd2c65f0eebd4e052ce2fdf"
+    },
+    {
+      "id": "agents/scribe/ROLE.md",
+      "moduleId": "role.scribe",
+      "ownership": "managed",
+      "path": ".thoth/agents/scribe/ROLE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "392855b52b2e0b64dc4aa275b106f57542e9de69946e974ba1162077e2b4304e"
+    },
+    {
+      "id": "agents/scribe/SKILLS.md",
+      "moduleId": "role.scribe",
+      "ownership": "managed",
+      "path": ".thoth/agents/scribe/SKILLS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "790f0b049c79a7d5e65b6840c062254c238e1d11418eaa7f4d082e6d38b6a814"
+    },
+    {
+      "id": "agents/security/CHECKLISTS.md",
+      "moduleId": "role.security",
+      "ownership": "managed",
+      "path": ".thoth/agents/security/CHECKLISTS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "98312c17605d29660085dfa807e6861b7e02dd324ca7ee3a141f9b62777fe5e1"
+    },
+    {
+      "id": "agents/security/GUIDANCE.md",
+      "moduleId": "role.security",
+      "ownership": "managed",
+      "path": ".thoth/agents/security/GUIDANCE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "e50e7b2a3323b83314d22833a76dfbf4822095803fa9b27fcf51660de2f4a250"
+    },
+    {
+      "id": "agents/security/ROLE.md",
+      "moduleId": "role.security",
+      "ownership": "managed",
+      "path": ".thoth/agents/security/ROLE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "bf5b319d45c1d7f1f97a33c3906acf666623d2c9761735b3bb0014be9eb5a75a"
+    },
+    {
+      "id": "agents/security/SKILLS.md",
+      "moduleId": "role.security",
+      "ownership": "managed",
+      "path": ".thoth/agents/security/SKILLS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "56d6e08e157c8965e4920cced410e44c4f4d114f445117de18d230a0639242e6"
+    },
+    {
+      "id": "control.helper-pin",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".thoth/helper-pin.json",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "588713a0827715c1975be494b662d664fc904ee506e03f794e3d7800a8319681"
+    },
+    {
+      "id": "control.render-manifest",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".thoth/render-manifest.json",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "df16049c0603f9f3e03c80a5f365949fc54ef1fa77e993bca01f9abec2f6a47f"
+    },
+    {
+      "id": "control.routing",
+      "moduleId": "core",
+      "ownership": "mixed",
+      "path": "AGENTS.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "496946821f5f1c9f183a642a83c1edde8f0b0fb8051de3a4eb33993f08d29cc8"
+    },
+    {
+      "id": "skills/thoth-architect/SKILL.md",
+      "moduleId": "role.architect",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-architect/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "f93a0900d47cbe659324df3e026fbd13253fcb496e89f420a0db198b0c2539dd"
+    },
+    {
+      "id": "skills/thoth-architect/agents/openai.yaml",
+      "moduleId": "role.architect",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-architect/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "0e9de9a7e5d526b9356d150d6aeaee97a49552e509ea64a05fa98999a63dccfd"
+    },
+    {
+      "id": "skills/thoth-archivist/SKILL.md",
+      "moduleId": "role.documentation",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-archivist/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "62a00b493018d6466c5a0834d0a7e5f1cc48497fee3755a69fdfdd5ce046c07b"
+    },
+    {
+      "id": "skills/thoth-archivist/agents/openai.yaml",
+      "moduleId": "role.documentation",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-archivist/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "20dcb816aa535b81011cefd7193334b38bb9d8eed1ca263b5bd923f822a1cea5"
+    },
+    {
+      "id": "skills/thoth-builder/SKILL.md",
+      "moduleId": "role.developer",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-builder/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "1dafa0cb97b3a4d021f5dfeeb37281b1abc0466a1e7106ccb5b1f0e56e07f4dd"
+    },
+    {
+      "id": "skills/thoth-builder/agents/openai.yaml",
+      "moduleId": "role.developer",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-builder/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "ed122226006660ea2f3ad65e3714e22be61232e2c8e36608d7d55f831bbdf9ba"
+    },
+    {
+      "id": "skills/thoth-chief/SKILL.md",
+      "moduleId": "role.coordinator",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-chief/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "9ad8030f9a57527e8af95f2ced86ddaf4b139073422d76e4165790ca18c9ad7f"
+    },
+    {
+      "id": "skills/thoth-chief/agents/openai.yaml",
+      "moduleId": "role.coordinator",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-chief/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "59ea8c09b8472336c6930cefc5409a5276a2aefb763c8eae578fe9fb55620228"
+    },
+    {
+      "id": "skills/thoth-commands/SKILL.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-commands/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "a02d8349b05dcfb16437c80fdf7b1d406fb2224ef76e6ac1de75d93773066565"
+    },
+    {
+      "id": "skills/thoth-commands/agents/openai.yaml",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-commands/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "a1eb0d69d89a93f1d8aab62b65e3cd5c88bcb58307c305a8aca59112e57a9904"
+    },
+    {
+      "id": "skills/thoth-coordinator/SKILL.md",
+      "moduleId": "role.coordinator",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-coordinator/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "6441165bc95c481b6dac6fa5646057c4af01771e9da42def607062ba72b6a8b3"
+    },
+    {
+      "id": "skills/thoth-coordinator/agents/openai.yaml",
+      "moduleId": "role.coordinator",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-coordinator/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "279f1cfa271f41720f894607e1db29f2f87f5cc87033060781bac826e1544ec5"
+    },
+    {
+      "id": "skills/thoth-designer/SKILL.md",
+      "moduleId": "role.designer",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-designer/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "1c3818eb3b51b06fe710019ff4bc13fa092a5f4c25a9d16f1ccfae5449607f08"
+    },
+    {
+      "id": "skills/thoth-designer/agents/openai.yaml",
+      "moduleId": "role.designer",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-designer/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "ff36bd6c7b7077d7b94fb28dcbbb1cc11ec103e9b9f67080f29235ab565f85c7"
+    },
+    {
+      "id": "skills/thoth-developer/SKILL.md",
+      "moduleId": "role.developer",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-developer/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "c1e64bbe6f27550f91d476c8448c0f588aa2695594270f7af8ea1c7fb3d4173a"
+    },
+    {
+      "id": "skills/thoth-developer/agents/openai.yaml",
+      "moduleId": "role.developer",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-developer/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "7caaa3eb9b4f10865704295e1388929e89241ce1282fbca28b9e75aef823bdc2"
+    },
+    {
+      "id": "skills/thoth-discover/SKILL.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-discover/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "710d48b65fbf018e10c24b107641216721d8fd8f2e77847bd33a6d9a85c5d78b"
+    },
+    {
+      "id": "skills/thoth-discover/references/default-skills.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-discover/references/default-skills.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "16407d00d8061c8514598924e5c83a736ad8d3ac6a74869b043df35e0102f9ed"
+    },
+    {
+      "id": "skills/thoth-discover/references/discovery-workflow.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-discover/references/discovery-workflow.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "066414ca611a88329420975f2fa867611898ef5c811a6b4b2a76c2977a75d3d2"
+    },
+    {
+      "id": "skills/thoth-discover/references/records.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-discover/references/records.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "5f981448e35d24441cb13a28d11edbeefb96f9898d388f5abea57b297d1fa101"
+    },
+    {
+      "id": "skills/thoth-discover/references/source-backed-research.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-discover/references/source-backed-research.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "dcc82ff133f52b34af0c4fa6fad71d28c11fbd0e327483ac20798a1d1ae0e943"
+    },
+    {
+      "id": "skills/thoth-doctor/SKILL.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-doctor/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "4df821ce3dcb69c9a935b3eb648c9d4ce38515de120b38870d1433e0694ce80f"
+    },
+    {
+      "id": "skills/thoth-documentation/SKILL.md",
+      "moduleId": "role.documentation",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-documentation/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "49b44d4ecf790802b03aaa5c2df793c6f30aea1807e4234dc3e98f7fc31cc72b"
+    },
+    {
+      "id": "skills/thoth-documentation/agents/openai.yaml",
+      "moduleId": "role.documentation",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-documentation/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "ecb6081b71703d6a3d1309ad623e50953cfc0671f547a5d3997ec9431cd10833"
+    },
+    {
+      "id": "skills/thoth-gatekeeper/SKILL.md",
+      "moduleId": "role.gatekeeper",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-gatekeeper/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "dac9d4dabeabc5e504a2f2b3c06d93f2b37aed5c2b45150a29b7349b3782e5d5"
+    },
+    {
+      "id": "skills/thoth-gatekeeper/agents/openai.yaml",
+      "moduleId": "role.gatekeeper",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-gatekeeper/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "5d26adfe20b60722306273f64cfe82b9ac543c6031251cd91c38637cc177554e"
+    },
+    {
+      "id": "skills/thoth-goal/SKILL.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-goal/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "1a6668ffb1112db20ea60954299c7f2d7a483ca37499cc559d5182e520f3c065"
+    },
+    {
+      "id": "skills/thoth-goal/references/context-continuity.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-goal/references/context-continuity.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "8edea7cb7d0234004cafb54fac76d47a8188e27150236c3e3616918645febd30"
+    },
+    {
+      "id": "skills/thoth-goal/references/coordination.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-goal/references/coordination.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "667416e6e2907e91e16e17c264513d668f54647fcfff3bd1b179f3dd5e20b2b0"
+    },
+    {
+      "id": "skills/thoth-goal/references/l2-design-challenge.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-goal/references/l2-design-challenge.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "8fcb2143f5fc55f58ad746f89cf23626e97a98143b8d39ffb4a82a85989189de"
+    },
+    {
+      "id": "skills/thoth-goal/references/l2-invariant-check.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-goal/references/l2-invariant-check.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "3b283c4f6f42d6ba4c73af2bc185a849a7022cbb425004f1299ee56db054be4f"
+    },
+    {
+      "id": "skills/thoth-goal/references/l2-recall-check.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-goal/references/l2-recall-check.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "739a29b18c890313779e7c70174202cd9b56bbbbc4540ef0aac0543e573c7fa3"
+    },
+    {
+      "id": "skills/thoth-goal/references/l2-regression-hunter.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-goal/references/l2-regression-hunter.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "247466286766f8df7a7bd1c2894bcb2d446d17277d485c5b88cbe23b2cb44058"
+    },
+    {
+      "id": "skills/thoth-goal/references/l2-skill-trial.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-goal/references/l2-skill-trial.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "b32669485b4e53f6094d4d8e598075aa5831c9ae7d6510a4988f248c3f3a0538"
+    },
+    {
+      "id": "skills/thoth-goal/references/l2-visual-fidelity.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-goal/references/l2-visual-fidelity.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "279914da4b9b16d37310ab0096afff8420e8236a2be961e32351a3f71453447c"
+    },
+    {
+      "id": "skills/thoth-goal/references/specialist-methods.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-goal/references/specialist-methods.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "9a61fc59e6d7886771a1392e47005c8d9e7040fd5875ff4bef477f04d7b6cabb"
+    },
+    {
+      "id": "skills/thoth-goal/references/systematic-debugging.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-goal/references/systematic-debugging.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "dfb2bec786dc807d8695c4bff636b74385de627c964d468f17b5f2e10559e667"
+    },
+    {
+      "id": "skills/thoth-humanize/LICENSE.txt",
+      "moduleId": "writing",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-humanize/LICENSE.txt",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "4ac4810254ab36d45419141aeb8e69bf50652cfafe5b2dab947d06d44e5cbf96"
+    },
+    {
+      "id": "skills/thoth-humanize/SKILL.md",
+      "moduleId": "writing",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-humanize/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "005bf1691d18eb03cf5cc4f6b27e749b22ad2b5d8abf64bb7c5522f6633066b6"
+    },
+    {
+      "id": "skills/thoth-inquisitor/SKILL.md",
+      "moduleId": "role.qa",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-inquisitor/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "ee3dead9e95cb31c9b57b36a1bac8f3e3a4d7067396efa8a28437ffe6561a037"
+    },
+    {
+      "id": "skills/thoth-inquisitor/agents/openai.yaml",
+      "moduleId": "role.qa",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-inquisitor/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "a2ff705bcf4c7b8c229a205b2bba528cd969c247ea254a8450cd98b73b997745"
+    },
+    {
+      "id": "skills/thoth-install/SKILL.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-install/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "141fcb14ef2128017c01a6345d167cf502666dfabf5a2b776eab0a55758cadc9"
+    },
+    {
+      "id": "skills/thoth-install/agents/openai.yaml",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-install/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "6146d0db72bf868111e343b693c47b68f5ea4d22d8fd2a2e8aea22359d91f51f"
+    },
+    {
+      "id": "skills/thoth-interview/SKILL.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-interview/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "3e950e12362e4606ab371ca357b1b3cad153a091777e1d054e49ff0f8062de55"
+    },
+    {
+      "id": "skills/thoth-interview/agents/openai.yaml",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-interview/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "974fabcc022447247d4bd8a72c8f411ebe365e6ce935441a34bc5199254cec1e"
+    },
+    {
+      "id": "skills/thoth-learn/SKILL.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-learn/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "7b46498c21d9cf624e0d16cdb057b0e8d688f26fee538fc55277825a7321f327"
+    },
+    {
+      "id": "skills/thoth-learn/references/core-proposals.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-learn/references/core-proposals.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "5069cf9ea344b2997b2d1acae56026b888e832ee29286d857fac4052e2a94b8f"
+    },
+    {
+      "id": "skills/thoth-learn/references/history.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-learn/references/history.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "362e035877f4f0bca6b6cd73cfb711c4b7c33458d3207f483e4f49a845e313a9"
+    },
+    {
+      "id": "skills/thoth-learn/references/requests.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-learn/references/requests.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "709f35bb16947d72e3e518f5703da3fad65dc863e98a6a25a381764df3c8375c"
+    },
+    {
+      "id": "skills/thoth-plan/SKILL.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-plan/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "d163f9311d42ddcecd9ad0959cb48b741faa00035013952ed498d64bf2f285b0"
+    },
+    {
+      "id": "skills/thoth-qa/SKILL.md",
+      "moduleId": "role.qa",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-qa/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "ee58cda02be7f4bf9782c492f4e9f368e0a5e8451598f365823db64f789ff708"
+    },
+    {
+      "id": "skills/thoth-qa/agents/openai.yaml",
+      "moduleId": "role.qa",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-qa/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "a30b5e64f4a01af3212e1da1593d2d3de60dd7541077a919336444501fd4634c"
+    },
+    {
+      "id": "skills/thoth-recall/SKILL.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-recall/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "00bce91d754fcf5a126416c450d967429b0a9d6bfdb1af04d20d1be11dc731f6"
+    },
+    {
+      "id": "skills/thoth-researcher/SKILL.md",
+      "moduleId": "role.researcher",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-researcher/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "5caca917c68dc2fc7f674ad99eb00fb452cdd682ebe8436d83bc94261505c3ac"
+    },
+    {
+      "id": "skills/thoth-researcher/agents/openai.yaml",
+      "moduleId": "role.researcher",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-researcher/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "bdd700553606ff9f6b9601ed308d012cc96311bca940d1a3190b35fb535c9e8f"
+    },
+    {
+      "id": "skills/thoth-review/SKILL.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-review/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "6950a064051fd7f46f980fd1183024fc4527cb273a661999b8529e0db73583cf"
+    },
+    {
+      "id": "skills/thoth-review/references/review-modes.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-review/references/review-modes.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "c0cb341d74d6f995a08065ee1570b426329afd01ee815345a0d05c8918fc212e"
+    },
+    {
+      "id": "skills/thoth-sage/GUIDE.md",
+      "moduleId": "role.sage",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-sage/GUIDE.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "b0cfa0d512aeb7cca496254b9a9e645e5c6c5a43bb3a30307277db495385aa40"
+    },
+    {
+      "id": "skills/thoth-sage/SKILL.md",
+      "moduleId": "role.sage",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-sage/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "c7864eb3e75e9912fd9480c4f592f555d73f00a91c496a7dab8b2005cce6e73c"
+    },
+    {
+      "id": "skills/thoth-sage/agents/openai.yaml",
+      "moduleId": "role.sage",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-sage/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "84b52771b9bd617b30035adb3760126742af95ee8f4d4a16edc3623d02f58774"
+    },
+    {
+      "id": "skills/thoth-sage/scripts/art.json",
+      "moduleId": "role.sage",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-sage/scripts/art.json",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "31e550f06a13040bdf2074cb83f5cbd52a028dffb0a5da385a3c7c085c136843"
+    },
+    {
+      "id": "skills/thoth-sage/scripts/methods.json",
+      "moduleId": "role.sage",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-sage/scripts/methods.json",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "e3f8ce461df9ccc1c8a1d2409c96bdd1bac05cbc73b028e0656ef6eedc6844f7"
+    },
+    {
+      "id": "skills/thoth-sage/scripts/sage.py",
+      "moduleId": "role.sage",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-sage/scripts/sage.py",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "e01728a021907193ded213692297af7527ee9c28e24a083a0de6abaa5fb36524"
+    },
+    {
+      "id": "skills/thoth-sage/scripts/scenarios.json",
+      "moduleId": "role.sage",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-sage/scripts/scenarios.json",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "902cc44182a8b1dbfbd8b4a29d0652c8d71aed43ae22608e7dbef99ae3eb1bd8"
+    },
+    {
+      "id": "skills/thoth-scribe/SKILL.md",
+      "moduleId": "role.scribe",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-scribe/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "38d90228c0712b0d2df780d69a1cee3779f183596ace532990a14a6dd10ff760"
+    },
+    {
+      "id": "skills/thoth-scribe/agents/openai.yaml",
+      "moduleId": "role.scribe",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-scribe/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "f7844abaf6703b83364f3fecb157e8245b8715355235d12aea001654bd9bd717"
+    },
+    {
+      "id": "skills/thoth-security/SKILL.md",
+      "moduleId": "role.security",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-security/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "37e855134356abaaf77c7688368769a71eac752f21673b318481fc37ac17bf48"
+    },
+    {
+      "id": "skills/thoth-security/agents/openai.yaml",
+      "moduleId": "role.security",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-security/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "85b69a1e8f4ce41ca73fbf2d448562746222dd1fcad71fbb4b995fb4acd9279c"
+    },
+    {
+      "id": "skills/thoth-sync/SKILL.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-sync/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "81c8246f2900f3470806332c2f972499fc7c0414b602ca0f15c593ba4dc2d78c"
+    },
+    {
+      "id": "skills/thoth-sync/references/update-workflow.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-sync/references/update-workflow.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "1354f7bedeeb13fce822a2deddd8b108647bfba8876a0673465b11dda6611757"
+    },
+    {
+      "id": "skills/thoth-update/SKILL.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-update/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "469f5df2731df7d5eb3f56ecbf11e9a7f15a1654e6cab697a674e2e4c41cd288"
+    },
+    {
+      "id": "skills/thoth-update/agents/openai.yaml",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-update/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "b0e5c5ebf8ef264560c473f745743c30557e801be22dacc7aa38ed4b9f05d6af"
+    },
+    {
+      "id": "skills/thoth-vizier/SKILL.md",
+      "moduleId": "role.coordinator",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-vizier/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "6654d0017608a29ed6729375f449c7be84a20cec6ec6e0122548fae3dc80c445"
+    },
+    {
+      "id": "skills/thoth-vizier/agents/openai.yaml",
+      "moduleId": "role.coordinator",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-vizier/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "b0354565e5cf06cc807fc1423e8ca2290430e0e41561bf64eaa4f8302d982f98"
+    },
+    {
+      "id": "skills/thoth-watchman/SKILL.md",
+      "moduleId": "role.security",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-watchman/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "6d1fc6ce26d37c151233e4b826e06bec4a5841d4b718d5926f542c4e541751af"
+    },
+    {
+      "id": "skills/thoth-watchman/agents/openai.yaml",
+      "moduleId": "role.security",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-watchman/agents/openai.yaml",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "c5ef58d95b90a0bdd87aca538b34928f9fa3dd1badf1f42fdb567faa347ddee4"
+    },
+    {
+      "id": "skills/thoth/SKILL.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth/SKILL.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "0a2886f13dcca26cdbc8a38dbd273a7c989c1efe15bf19e4840fddff959854a0"
+    },
+    {
+      "id": "skills/thoth/references/commands.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth/references/commands.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "18746f1fbb3c03f2b41c3aac2a5d42e2880e6555782beca3d315996174604d40"
+    },
+    {
+      "id": "skills/thoth/references/detach.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth/references/detach.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "925d4e50c3558f73fa63530af00b956fd23e53e6d407d31c3fcd0bb6a0edd92d"
+    },
+    {
+      "id": "skills/thoth/references/role-routing.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth/references/role-routing.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "2cc40ed50fa4c5a96d665089259e6eb241682797446f75af12ce287b3ecd9165"
+    },
+    {
+      "id": "skills/thoth/references/roles/architect.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth/references/roles/architect.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "caf8b05463eae03ef82b3eb96346ba505ec14256766f69c30f3e1a8fae9e7605"
+    },
+    {
+      "id": "skills/thoth/references/roles/coordinator.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth/references/roles/coordinator.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "fafd1ca360faa3367f4d694e0f583966767d7671db6ef9d1e315f398acdb3010"
+    },
+    {
+      "id": "skills/thoth/references/roles/designer.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth/references/roles/designer.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "fa7ec07ab4bc949a3792d46eccd7326336ea84c584167c5292777161bcdfe0d7"
+    },
+    {
+      "id": "skills/thoth/references/roles/developer.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth/references/roles/developer.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "621798dc948f7d3c689b2f1422ba2868adf772d8bf9f38a9201c437a710ddeb2"
+    },
+    {
+      "id": "skills/thoth/references/roles/documentation.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth/references/roles/documentation.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "8c6ebf8af034afe86590cb237f7166d55c4ac76f866cc0cd7f78c622dbca4f28"
+    },
+    {
+      "id": "skills/thoth/references/roles/gatekeeper.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth/references/roles/gatekeeper.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "6e4a0062a3aa3a610c884afd89cedee556081e44e4bd9832edbeb55ff553953b"
+    },
+    {
+      "id": "skills/thoth/references/roles/qa.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth/references/roles/qa.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "982caa438369a8d5661671b9e51601f3035a6fa4a14b37ed4422e440c16babc1"
+    },
+    {
+      "id": "skills/thoth/references/roles/researcher.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth/references/roles/researcher.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "e8c06023ae0bfca3adb8a24304d182e4916cd0c71eb41971b0440c8c4087e968"
+    },
+    {
+      "id": "skills/thoth/references/roles/sage.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth/references/roles/sage.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "8655c638cc664c8f07016e45e5d2395d2031b117f1d6ca54f172aaffd0a6e9bd"
+    },
+    {
+      "id": "skills/thoth/references/roles/scribe.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth/references/roles/scribe.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "392855b52b2e0b64dc4aa275b106f57542e9de69946e974ba1162077e2b4304e"
+    },
+    {
+      "id": "skills/thoth/references/roles/security.md",
+      "moduleId": "core",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth/references/roles/security.md",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "bf5b319d45c1d7f1f97a33c3906acf666623d2c9761735b3bb0014be9eb5a75a"
+    }
+  ],
+  "configurationDigest": "56dcc1fd948c020f1a0f56a0ad67845d46de45d7d1ddc4421faca674b861d64c",
+  "formats": {
+    "adapter": "codex-role-pass-v1",
+    "installation": 2,
+    "journal": 3,
+    "reconciliation": 3,
+    "store": 1
+  },
+  "modules": [
+    {
+      "id": "core",
+      "state": "enabled",
+      "version": "2026.1215.2"
+    },
+    {
+      "id": "role.architect",
+      "state": "enabled",
+      "version": "2026.1215.2"
+    },
+    {
+      "id": "role.coordinator",
+      "state": "enabled",
+      "version": "2026.1215.2"
+    },
+    {
+      "id": "role.designer",
+      "state": "enabled",
+      "version": "2026.1215.2"
+    },
+    {
+      "id": "role.developer",
+      "state": "enabled",
+      "version": "2026.1215.2"
+    },
+    {
+      "id": "role.documentation",
+      "state": "enabled",
+      "version": "2026.1215.2"
+    },
+    {
+      "id": "role.gatekeeper",
+      "state": "enabled",
+      "version": "2026.1215.2"
+    },
+    {
+      "id": "role.qa",
+      "state": "enabled",
+      "version": "2026.1215.2"
+    },
+    {
+      "id": "role.researcher",
+      "state": "enabled",
+      "version": "2026.1215.2"
+    },
+    {
+      "id": "role.sage",
+      "state": "enabled",
+      "version": "2026.1215.2"
+    },
+    {
+      "id": "role.scribe",
+      "state": "enabled",
+      "version": "2026.1215.2"
+    },
+    {
+      "id": "role.security",
+      "state": "enabled",
+      "version": "2026.1215.2"
+    },
+    {
+      "id": "writing",
+      "state": "enabled",
+      "version": "2026.1215.2"
+    }
+  ],
+  "projectId": "project-96080ad11f8061e26a80c645",
+  "recordType": "thoth-sync-state",
+  "release": {
+    "catalogDigest": "00a3191f80035acc5c518f07d69c6810c4538c6577d80eebe32bde21804bde18",
+    "packageName": "thoth-workspace",
+    "targetHelperPinDigest": "c9711d07aa60e1ef24149d230f8b49037410370960d821fae6d2ac1a630da62d",
+    "version": "2026.1215.2"
+  },
+  "schemaVersion": 1
+}

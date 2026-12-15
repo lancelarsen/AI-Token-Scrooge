@@ -7,9 +7,11 @@ description: Implement authorized project work or resume interrupted work from c
 
 For a direct top-level invocation, follow [Lightweight Update Notice](../thoth/SKILL.md#lightweight-update-notice) once; reuse a check already performed for this request. The advisory result never blocks the requested work or automatically installs an update.
 
-Start the first authored progress message, including the message before source inspection or tool calls, with the actual active role in brackets and write in first person. Use [Coordinator] for primary intake or the assigned role for an already delegated specialist.
+Start the first authored progress message, including the message before source inspection or tool calls, with the actual active role in brackets and write in first person. Use [𓂀 Vizier] for primary intake or the assigned role for an already delegated specialist.
 
-Use Coordinator to preserve the requested outcome and integrate work; use Developer for implementation and relevant specialists for their actual responsibilities. Carry authorized work through verification and its required handoff/check-in. A successful slice does not complete a larger objective.
+Use Vizier to preserve the requested outcome and integrate work; use Builder for implementation and relevant specialists for their actual responsibilities. Carry authorized work through verification and its required handoff/check-in. A successful slice does not complete a larger objective.
+
+Use [Specialist Methods](references/specialist-methods.md) for the assigned role and task. Load only the relevant procedure. Confirm prerequisites and return actual skill use with the first result.
 
 ## Reconcile Before Acting
 
@@ -45,17 +47,31 @@ Before ending as complete, verify every required outcome, including qualitative 
 
 ## Select the Work and Providers
 
+### Match the Work to the Responsibility
+
+Use the project's assignment and review rules first. Choose the lightest approach that satisfies them.
+
+- **Lightweight.** For a bounded fix or a question, have the owning role check the relevant source and run the smallest meaningful check.
+- **Standard.** For an ordinary feature or resumed task, identify the affected responsibilities. Reuse a current decision and its evidence across the team. Add a specialist when their judgment can change an outcome.
+- **Comprehensive.** For a consequential policy change, cross-cutting risk or required independent review, give a separate reviewer the acceptance criteria, current sources and specific failure to look for. Keep the implementer's checks and independent findings distinct.
+
+### Apply and Improve Specialist Knowledge
+
+Use [Specialist Learning](references/coordination.md#specialist-learning) when prior decisions, feedback or corrections matter. Check relevant current guidance before editing. Share the source with affected roles and verify the result. Reuse evidence while scope and inputs remain unchanged. Superseded guidance explains prior choices only. Route a verified correction once to its owner. Keep routine successes out of the lesson index.
+
+### Select Specialists
+
 Before any specialist dispatch, read [Visible Coordination](references/coordination.md#visible-coordination). Apply its lightweight visibility rules even to a small review; keep structured briefs and results for substantive work. Honor the installed delegation policy and actual host permissions.
 
-When a new or material UI design choice remains unresolved, return to [Eight UI Concepts](../thoth-plan/SKILL.md#explore-eight-ui-concepts) before dependent implementation; preserve the existing goal and continue independent work. Reuse an applicable approved design instead of generating again.
+When a new or material UI design choice remains unresolved, return to [Choose UI Concepts](../thoth-plan/SKILL.md#choose-ui-concepts) before dependent implementation; preserve the existing goal and continue independent work. Reuse an applicable approved design instead of generating again.
 
-Before material UI changes, have Designer identify the closest production reference and its components, spacing, controls, states, and responsive behavior. Consult Architect before changing shared interfaces, data contracts, migrations, or layer boundaries. Involve Security for affected trust boundaries and Gatekeeper for relevant deployment, monitoring, rollback, or recovery decisions. These consultations can be honest role passes when independent agents are unavailable; role labels grant no permissions.
+Before material UI changes, have Designer identify the closest production reference and its components, spacing, controls, states, and responsive behavior. Consult Architect before changing shared interfaces, data contracts, migrations, or layer boundaries. Involve Watchman for affected trust boundaries and Gatekeeper for relevant deployment, monitoring, rollback, or recovery decisions. These consultations can be honest role passes when independent agents are unavailable; role labels grant no permissions.
 
 Read a selected provider's actual skill/source and necessary references before using it. Check compatibility with project rules, current tools, and authorization. Installed or listed availability does not establish execution. Use an alternative only when it supplies the required capability; retain an unmet check when it does not. Missing capabilities do not prevent independent useful work.
 
 For a consequential unknown interface, conflicting source, or stale external assumption, use [Source-Backed Research](../thoth-discover/references/source-backed-research.md) for the affected question, then return to this task.
 
-Delegate only relevant work through available, permitted tools. Give each specialist the objective, current state, applicable contracts, owned paths, dependencies, expected evidence, and stopping condition. Keep write scopes disjoint and serialize shared-file integration and Git operations. Use actual `[Coordinator]`, `[Developer]`, `[Architect]`, `[QA]`, or other role labels and relay specialists' findings accurately.
+Delegate only relevant work through available, permitted tools. Give each specialist the objective, current state, applicable contracts, owned paths, dependencies, expected evidence, and stopping condition. Keep write scopes disjoint and serialize shared-file integration and Git operations. Use actual `[𓂀 Vizier]`, `[🔨 Builder]`, `[📐 Architect]`, `[🔍 Inquisitor]`, or other role labels and relay specialists' findings accurately.
 
 ## Implement, Check, and Review
 
@@ -70,6 +86,10 @@ Use [Thoth Review](../thoth-review/SKILL.md) for the relevant completion checks.
 Before completing each logical change, record a concrete document-impact review in the existing handoff using [Project Guidance Review](../thoth-review/references/review-modes.md#project-guidance-review). For each affected authority, name its owner, the changed behavior or decision, the source evidence, and whether the guide was updated, remains accurate with a reason, or has an unresolved discrepancy. Check removed features and renamed states against product/design/roadmap guidance, changed commands against their owning configuration, source moves or new major subsystems against CODEMAP and incoming links, and revised acceptance against TESTING. Keep current instructions distinct from historical run results and mark superseded rules wherever they still govern work. Rerun affected link/anchor checks and semantic review after edits. Do not substitute a generic "docs checked" claim or passing build for this evidence, rewrite an approved contract to match a bug, or rewrite unaffected guides. An unresolved required authority correction prevents completion of the logical change.
 
 For a defect, failed check, or unexpected result, use [Systematic Debugging](references/systematic-debugging.md) to reproduce the relevant conditions, test an explanation, and verify the correction. Continue independent work while retaining the exact blocker and evidence needed to resume dependent work.
+
+## Evaluate Task Outcomes
+
+For a Sage-enabled project, follow [Automatic Sage Checkpoints](references/coordination.md#automatic-sage-checkpoints) during work and at close. Include ordinary tasks even when no new lesson is warranted. Use one --goal ID throughout, check the Continuous Professional Development retrospective before the final goal report and respect token reservations. Reuse earlier checkpoints, respect disabled automation and keep routine results quiet.
 
 ## Record and Check In the Logical Change
 

@@ -1,0 +1,8 @@
+# Preserve the byte hashes used by Thoth on Windows checkouts.
+/AGENTS.md text eol=lf
+/.agents/skills/thoth/** text=auto eol=lf
+/.agents/skills/thoth-*/** text=auto eol=lf
+/.thoth/agents/** text=auto eol=lf
+/.thoth/helper-pin.json text eol=lf
+/.thoth/render-manifest.json text eol=lf
+/.thoth/sync-state.json text eol=lf
