@@ -9,6 +9,11 @@
       "catalogDigest": "00a3191f80035acc5c518f07d69c6810c4538c6577d80eebe32bde21804bde18",
       "helperPinDigest": "c9711d07aa60e1ef24149d230f8b49037410370960d821fae6d2ac1a630da62d",
       "version": "2026.1215.2"
+    },
+    {
+      "catalogDigest": "095664fe32b1df6132eacded1c65a44fff7e7061330498cbbc92608e50cd3244",
+      "helperPinDigest": "57d911583cbe099cff084642174db045c1b2c6d743a25b4157920d3f830d5e94",
+      "version": "2026.1215.3"
     }
   ],
   "assets": [
@@ -415,7 +420,7 @@
       "path": ".thoth/helper-pin.json",
       "removedBy": null,
       "state": "selected",
-      "upstreamSha256": "588713a0827715c1975be494b662d664fc904ee506e03f794e3d7800a8319681"
+      "upstreamSha256": "d1cc22f42073d3fb34b3ae95e990a10aab14500b647ac6f6e28906edf93b3c70"
     },
     {
       "id": "control.render-manifest",
@@ -424,7 +429,7 @@
       "path": ".thoth/render-manifest.json",
       "removedBy": null,
       "state": "selected",
-      "upstreamSha256": "df16049c0603f9f3e03c80a5f365949fc54ef1fa77e993bca01f9abec2f6a47f"
+      "upstreamSha256": "f9416af8af8d0c3c8868f9535d2c9b5bf3c0b4712900e729e8dd713e64b807c8"
     },
     {
       "id": "control.routing",
@@ -694,7 +699,7 @@
       "path": ".agents/skills/thoth-goal/references/coordination.md",
       "removedBy": null,
       "state": "selected",
-      "upstreamSha256": "667416e6e2907e91e16e17c264513d668f54647fcfff3bd1b179f3dd5e20b2b0"
+      "upstreamSha256": "e717e19b50df3e1fec342fd4027843d7818a5c548b2c2ad1b470edc784a000ae"
     },
     {
       "id": "skills/thoth-goal/references/l2-design-challenge.md",
@@ -955,7 +960,7 @@
       "path": ".agents/skills/thoth-sage/GUIDE.md",
       "removedBy": null,
       "state": "selected",
-      "upstreamSha256": "b0cfa0d512aeb7cca496254b9a9e645e5c6c5a43bb3a30307277db495385aa40"
+      "upstreamSha256": "b20921ac431042d6f392fef9f15d746d9b25e1dcfbe19f42197120abf3f6b456"
     },
     {
       "id": "skills/thoth-sage/SKILL.md",
@@ -985,6 +990,15 @@
       "upstreamSha256": "31e550f06a13040bdf2074cb83f5cbd52a028dffb0a5da385a3c7c085c136843"
     },
     {
+      "id": "skills/thoth-sage/scripts/council.py",
+      "moduleId": "role.sage",
+      "ownership": "managed",
+      "path": ".agents/skills/thoth-sage/scripts/council.py",
+      "removedBy": null,
+      "state": "selected",
+      "upstreamSha256": "93eee29984fbac28a9ee7c39677ce251ea778705f39a8b0744d74698d900aae8"
+    },
+    {
       "id": "skills/thoth-sage/scripts/methods.json",
       "moduleId": "role.sage",
       "ownership": "managed",
@@ -1000,7 +1014,7 @@
       "path": ".agents/skills/thoth-sage/scripts/sage.py",
       "removedBy": null,
       "state": "selected",
-      "upstreamSha256": "e01728a021907193ded213692297af7527ee9c28e24a083a0de6abaa5fb36524"
+      "upstreamSha256": "1319fd20d23451db9a2b5ead4ac9fac666bf130aa0274a13597a9ea616b6d6fe"
     },
     {
       "id": "skills/thoth-sage/scripts/scenarios.json",
@@ -1255,7 +1269,7 @@
       "upstreamSha256": "bf5b319d45c1d7f1f97a33c3906acf666623d2c9761735b3bb0014be9eb5a75a"
     }
   ],
-  "configurationDigest": "56dcc1fd948c020f1a0f56a0ad67845d46de45d7d1ddc4421faca674b861d64c",
+  "configurationDigest": "292a56806b43c494ed764a7d0475e54388e82f80f228940d24aae0ea69379873",
   "formats": {
     "adapter": "codex-role-pass-v1",
     "installation": 2,
@@ -1267,76 +1281,76 @@
     {
       "id": "core",
       "state": "enabled",
-      "version": "2026.1215.2"
+      "version": "2026.1215.3"
     },
     {
       "id": "role.architect",
       "state": "enabled",
-      "version": "2026.1215.2"
+      "version": "2026.1215.3"
     },
     {
       "id": "role.coordinator",
       "state": "enabled",
-      "version": "2026.1215.2"
+      "version": "2026.1215.3"
     },
     {
       "id": "role.designer",
       "state": "enabled",
-      "version": "2026.1215.2"
+      "version": "2026.1215.3"
     },
     {
       "id": "role.developer",
       "state": "enabled",
-      "version": "2026.1215.2"
+      "version": "2026.1215.3"
     },
     {
       "id": "role.documentation",
       "state": "enabled",
-      "version": "2026.1215.2"
+      "version": "2026.1215.3"
     },
     {
       "id": "role.gatekeeper",
       "state": "enabled",
-      "version": "2026.1215.2"
+      "version": "2026.1215.3"
     },
     {
       "id": "role.qa",
       "state": "enabled",
-      "version": "2026.1215.2"
+      "version": "2026.1215.3"
     },
     {
       "id": "role.researcher",
       "state": "enabled",
-      "version": "2026.1215.2"
+      "version": "2026.1215.3"
     },
     {
       "id": "role.sage",
       "state": "enabled",
-      "version": "2026.1215.2"
+      "version": "2026.1215.3"
     },
     {
       "id": "role.scribe",
       "state": "enabled",
-      "version": "2026.1215.2"
+      "version": "2026.1215.3"
     },
     {
       "id": "role.security",
       "state": "enabled",
-      "version": "2026.1215.2"
+      "version": "2026.1215.3"
     },
     {
       "id": "writing",
       "state": "enabled",
-      "version": "2026.1215.2"
+      "version": "2026.1215.3"
     }
   ],
   "projectId": "project-96080ad11f8061e26a80c645",
   "recordType": "thoth-sync-state",
   "release": {
-    "catalogDigest": "00a3191f80035acc5c518f07d69c6810c4538c6577d80eebe32bde21804bde18",
+    "catalogDigest": "095664fe32b1df6132eacded1c65a44fff7e7061330498cbbc92608e50cd3244",
     "packageName": "thoth-workspace",
-    "targetHelperPinDigest": "c9711d07aa60e1ef24149d230f8b49037410370960d821fae6d2ac1a630da62d",
-    "version": "2026.1215.2"
+    "targetHelperPinDigest": "57d911583cbe099cff084642174db045c1b2c6d743a25b4157920d3f830d5e94",
+    "version": "2026.1215.3"
   },
   "schemaVersion": 1
 }
