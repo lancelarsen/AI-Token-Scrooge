@@ -5,8 +5,8 @@
   "projectRoot": "D:\\Dev\\AI\\AITokenScrooge",
   "package": {
     "name": "thoth-workspace",
-    "version": "2026.1216.5",
-    "bundleDigest": "382c7f91660b59c5a324a06cd778b4caab68bd7d6ee20b993fd1115705589548"
+    "version": "2026.1216.6",
+    "bundleDigest": "69698f159d98c2511d7fb2d14348a1ed1550cb667cb5575797552cbb205fd04f"
   },
   "host": {
     "conflictingRoleNames": [],
@@ -754,7 +754,7 @@
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth-goal/references/coordination.md",
-      "sha256": "c22529cd6e992f89476aa38d66974c56c042364121145db40d1a308d964a20dd"
+      "sha256": "e30bb7abf88ba0687aa7b76b5b20be5a55f0950f3b133e5bc1726cda9044e48c"
     },
     {
       "path": ".agents/skills/thoth-goal/references/systematic-debugging.md",
@@ -1279,14 +1279,14 @@
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth-sage/GUIDE.md",
-      "sha256": "3b0c32c6e83d85998cd62f6b1845bd0bdc516f7d1a7bdc6f9d2a8388b81c4e10"
+      "sha256": "c1511631a4c7bf961b22d14e7b97258746172159f61416f95e262731675b661c"
     },
     {
       "path": ".agents/skills/thoth-sage/scripts/sage.py",
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth-sage/scripts/sage.py",
-      "sha256": "7fb418d7fb349d4e525fc806749ec75726fbdf0b218a8af728cccba009ab2419"
+      "sha256": "c5424a247c5a7f03936cefb8d64b756d0b1ebce194df21714d81f1a73a5a332e"
     },
     {
       "path": ".agents/skills/thoth-sage/scripts/council.py",
@@ -1300,7 +1300,7 @@
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth-sage/scripts/delegation.py",
-      "sha256": "73a7eadeb37ea2468ccdc2531d058f99f601245e6d86f450c392ed79b9e57af8"
+      "sha256": "02a655995099bcbd547ebfa72539e5e308ab1a627a150af6a72889eb33862ab0"
     },
     {
       "path": ".agents/skills/thoth-sage/scripts/art.json",
@@ -1650,7 +1650,7 @@
       "ownership": "managed",
       "kind": "record",
       "source": null,
-      "sha256": "99b4881aa72154e68f421b655bf02c2e79cf13961e305dcb43feb399a88fdddb"
+      "sha256": "3d05e0c7f3f3595a515cad2be507a841512f28b07eefc575f69d0918f2db64c2"
     }
   ],
   "routing": {
@@ -1662,10 +1662,10 @@
   "helperBinding": {
     "status": "proposed",
     "path": ".thoth/helper-pin.json",
-    "pinDigest": "f409661643ab0d29a85d6d85af3fa7304a629a506c9c892a60dc4fb7822d5f38"
+    "pinDigest": "2408d7269eb922fc29ed043e25c16e5f6a61031ab4668447cbdfb52321287d5f"
   },
   "hostActivation": "not-run",
   "capture": "not-configured",
   "applied": false,
-  "configurationDigest": "8a9f3ca266a452e8413fb92a2d3171a4c0d70c87f1d549f357fff74866f7bdb0"
+  "configurationDigest": "218ef7574187e536f3df0d18657bbdaeb29140c4f9eeff02368bbd260b1eae3e"
 }
