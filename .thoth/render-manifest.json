@@ -5,8 +5,8 @@
   "projectRoot": "D:\\Dev\\AI\\AITokenScrooge",
   "package": {
     "name": "thoth-workspace",
-    "version": "2026.1216.2",
-    "bundleDigest": "e19bbc3464ea155ffbd512b1ed0ecd74720f57e5ddcd8e3d1ce4fc3dd8a95a69"
+    "version": "2026.1216.3",
+    "bundleDigest": "c2a773f1840a9b978cc90774cd42c32f5bcf27d90a4db4bfa9b35f344d7efdfb"
   },
   "host": {
     "conflictingRoleNames": [],
@@ -464,7 +464,7 @@
           "resources": [
             {
               "path": "skills/thoth-goal/SKILL.md",
-              "sha256": "1a6668ffb1112db20ea60954299c7f2d7a483ca37499cc559d5182e520f3c065"
+              "sha256": "fdda865f9b77852583885c98305937e515f6b6ba9dddbe36eb852a0f294e6502"
             },
             {
               "path": "skills/thoth-goal/references/context-continuity.md",
@@ -475,7 +475,7 @@
               "sha256": "d163f9311d42ddcecd9ad0959cb48b741faa00035013952ed498d64bf2f285b0"
             }
           ],
-          "sourceDigest": "f219ac433af326697360bf9cc922da8d9965efd57a2aa65432bb4b32726c918b"
+          "sourceDigest": "cbf33c23cb9d8c6eac0bf10128a817c4a3b38bf1c90abb028d6eaf1335693211"
         }
       },
       {
@@ -512,14 +512,14 @@
           "resources": [
             {
               "path": "skills/thoth-goal/SKILL.md",
-              "sha256": "1a6668ffb1112db20ea60954299c7f2d7a483ca37499cc559d5182e520f3c065"
+              "sha256": "fdda865f9b77852583885c98305937e515f6b6ba9dddbe36eb852a0f294e6502"
             },
             {
               "path": "skills/thoth-goal/references/systematic-debugging.md",
               "sha256": "dfb2bec786dc807d8695c4bff636b74385de627c964d468f17b5f2e10559e667"
             }
           ],
-          "sourceDigest": "aa8e8c3810d97afbc0c27e0b58441dfc8550f236e1678e9dbd01f6906a8a8d82"
+          "sourceDigest": "ae9ad77f4a31c200a9475d9a263b83c98534d4e091c0dbf264ab95f8d0b902ce"
         }
       },
       {
@@ -566,7 +566,7 @@
           "resources": [
             {
               "path": "skills/thoth-goal/SKILL.md",
-              "sha256": "1a6668ffb1112db20ea60954299c7f2d7a483ca37499cc559d5182e520f3c065"
+              "sha256": "fdda865f9b77852583885c98305937e515f6b6ba9dddbe36eb852a0f294e6502"
             },
             {
               "path": "skills/thoth-goal/references/context-continuity.md",
@@ -585,7 +585,7 @@
               "sha256": "00bce91d754fcf5a126416c450d967429b0a9d6bfdb1af04d20d1be11dc731f6"
             }
           ],
-          "sourceDigest": "9d2f19b3b4122af3338bb72c2cec32b0a7b5bebbdff739307eb71e14787e73c1"
+          "sourceDigest": "55f923e13025d89ce6d20369c5266a9ef65b51bf1ceaf7e71bc7a857097611d9"
         }
       },
       {
@@ -596,7 +596,7 @@
           "resources": [
             {
               "path": "skills/thoth-goal/SKILL.md",
-              "sha256": "1a6668ffb1112db20ea60954299c7f2d7a483ca37499cc559d5182e520f3c065"
+              "sha256": "fdda865f9b77852583885c98305937e515f6b6ba9dddbe36eb852a0f294e6502"
             },
             {
               "path": "skills/thoth-review/SKILL.md",
@@ -607,7 +607,7 @@
               "sha256": "c0cb341d74d6f995a08065ee1570b426329afd01ee815345a0d05c8918fc212e"
             }
           ],
-          "sourceDigest": "036e8f32875a4b1ad6c914590f894e54655c2349d82840c7f325db28efda7c2e"
+          "sourceDigest": "f09f70707b96a39e58ae984648d05b26b440e4541eb5cd1b58f4515ca5eb2f34"
         }
       }
     ],
@@ -691,7 +691,7 @@
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth/SKILL.md",
-      "sha256": "0a2886f13dcca26cdbc8a38dbd273a7c989c1efe15bf19e4840fddff959854a0"
+      "sha256": "4b7349026d9447c4c8e409091d6944b1c0b2f83c44108cb9b6d66e39c68ddd2b"
     },
     {
       "path": ".agents/skills/thoth/references/detach.md",
@@ -740,7 +740,7 @@
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth-goal/SKILL.md",
-      "sha256": "1a6668ffb1112db20ea60954299c7f2d7a483ca37499cc559d5182e520f3c065"
+      "sha256": "fdda865f9b77852583885c98305937e515f6b6ba9dddbe36eb852a0f294e6502"
     },
     {
       "path": ".agents/skills/thoth-goal/references/context-continuity.md",
@@ -754,7 +754,7 @@
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth-goal/references/coordination.md",
-      "sha256": "1d7cb460575bb2b1a44182ffd245ea75f5e1e9910e786e4a1855bfe79bfda4a5"
+      "sha256": "c22529cd6e992f89476aa38d66974c56c042364121145db40d1a308d964a20dd"
     },
     {
       "path": ".agents/skills/thoth-goal/references/systematic-debugging.md",
@@ -964,7 +964,7 @@
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth/references/roles/coordinator.md",
-      "sha256": "fafd1ca360faa3367f4d694e0f583966767d7671db6ef9d1e315f398acdb3010"
+      "sha256": "b2c71657d1baa9b51f307eb1e4e64211696a74fb0ac8277a31e33b9e467e817e"
     },
     {
       "path": ".agents/skills/thoth/references/roles/architect.md",
@@ -1034,7 +1034,7 @@
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth/references/roles/sage.md",
-      "sha256": "8655c638cc664c8f07016e45e5d2395d2031b117f1d6ca54f172aaffd0a6e9bd"
+      "sha256": "6581ea7927b984482a5e5225333589ae1c3d791af879aae05dd6c0a11271e00f"
     },
     {
       "path": ".agents/skills/thoth-vizier/SKILL.md",
@@ -1279,14 +1279,14 @@
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth-sage/GUIDE.md",
-      "sha256": "aceb4903f371b7fd458d1d49c11a4421fa54fd5ec2ad0365692533d461768d58"
+      "sha256": "00516751fb783a64db6a6e9d8f6aad11992ff7b8147ff24ecdf11cadba1320ef"
     },
     {
       "path": ".agents/skills/thoth-sage/scripts/sage.py",
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth-sage/scripts/sage.py",
-      "sha256": "b40c8b4ff96231134e2fa62bc1078947ff6a25169833d6db997d494bb0e080a0"
+      "sha256": "dc963610898893511e7364338bdb04cb4c97471a82c37a9142282cfcc5eaec47"
     },
     {
       "path": ".agents/skills/thoth-sage/scripts/council.py",
@@ -1294,6 +1294,13 @@
       "kind": "skill",
       "source": "skills/thoth-sage/scripts/council.py",
       "sha256": "b0d365bd4fd9c1da708b9bef105e2433a8a661a58b94ced2f5c0424dd4b9f82a"
+    },
+    {
+      "path": ".agents/skills/thoth-sage/scripts/delegation.py",
+      "ownership": "managed",
+      "kind": "skill",
+      "source": "skills/thoth-sage/scripts/delegation.py",
+      "sha256": "7e88d81a03048b77e04d9f3071c7dd35f163b93806261da0f9d3c47c0100b242"
     },
     {
       "path": ".agents/skills/thoth-sage/scripts/art.json",
@@ -1335,7 +1342,7 @@
       "ownership": "managed",
       "kind": "agent",
       "source": "agents/coordinator/ROLE.md",
-      "sha256": "fafd1ca360faa3367f4d694e0f583966767d7671db6ef9d1e315f398acdb3010"
+      "sha256": "b2c71657d1baa9b51f307eb1e4e64211696a74fb0ac8277a31e33b9e467e817e"
     },
     {
       "path": ".thoth/agents/coordinator/GUIDANCE.md",
@@ -1615,7 +1622,7 @@
       "ownership": "managed",
       "kind": "agent",
       "source": "agents/sage/ROLE.md",
-      "sha256": "8655c638cc664c8f07016e45e5d2395d2031b117f1d6ca54f172aaffd0a6e9bd"
+      "sha256": "6581ea7927b984482a5e5225333589ae1c3d791af879aae05dd6c0a11271e00f"
     },
     {
       "path": ".thoth/agents/sage/GUIDANCE.md",
@@ -1643,22 +1650,22 @@
       "ownership": "managed",
       "kind": "record",
       "source": null,
-      "sha256": "91af61ed3e4538b1c374c36e7d5f4cb9b93b9a3706b0ea5962cc4fe07556e99a"
+      "sha256": "32155fb62d5382b289551cfae407df38cacaf89b7328b2cc7a8f854343ebe31a"
     }
   ],
   "routing": {
     "path": "AGENTS.md",
-    "incomingSha256": "496946821f5f1c9f183a642a83c1edde8f0b0fb8051de3a4eb33993f08d29cc8",
+    "incomingSha256": "02f91bbf97c0772c6762f41149f216f61f474eed88ccb4bfa8ec6a8d8243f1e3",
     "projectSeedSha256": null
   },
   "manifestPath": ".thoth/render-manifest.json",
   "helperBinding": {
     "status": "proposed",
     "path": ".thoth/helper-pin.json",
-    "pinDigest": "4a181324a8dd72de0a3609efe39dd497b58377767df40e9c87cbd5b685726ed6"
+    "pinDigest": "c4af370c42e2a2bbaeb00fa7319e311d5bad2ac9895fd3a22a43e98a8f5a8a7f"
   },
   "hostActivation": "not-run",
   "capture": "not-configured",
   "applied": false,
-  "configurationDigest": "73ba90f8694ce52cf361d7bacd3143064170a024bbd9ad20ce32075a4dbf8c33"
+  "configurationDigest": "93625e004d463865d236419d34cd5e04b68eed324a3c9a3581805234c126eaf5"
 }
