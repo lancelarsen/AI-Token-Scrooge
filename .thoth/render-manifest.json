@@ -5,8 +5,8 @@
   "projectRoot": "D:\\Dev\\AI\\AITokenScrooge",
   "package": {
     "name": "thoth-workspace",
-    "version": "2026.1216.3",
-    "bundleDigest": "c2a773f1840a9b978cc90774cd42c32f5bcf27d90a4db4bfa9b35f344d7efdfb"
+    "version": "2026.1216.5",
+    "bundleDigest": "382c7f91660b59c5a324a06cd778b4caab68bd7d6ee20b993fd1115705589548"
   },
   "host": {
     "conflictingRoleNames": [],
@@ -1279,14 +1279,14 @@
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth-sage/GUIDE.md",
-      "sha256": "00516751fb783a64db6a6e9d8f6aad11992ff7b8147ff24ecdf11cadba1320ef"
+      "sha256": "3b0c32c6e83d85998cd62f6b1845bd0bdc516f7d1a7bdc6f9d2a8388b81c4e10"
     },
     {
       "path": ".agents/skills/thoth-sage/scripts/sage.py",
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth-sage/scripts/sage.py",
-      "sha256": "dc963610898893511e7364338bdb04cb4c97471a82c37a9142282cfcc5eaec47"
+      "sha256": "7fb418d7fb349d4e525fc806749ec75726fbdf0b218a8af728cccba009ab2419"
     },
     {
       "path": ".agents/skills/thoth-sage/scripts/council.py",
@@ -1300,7 +1300,7 @@
       "ownership": "managed",
       "kind": "skill",
       "source": "skills/thoth-sage/scripts/delegation.py",
-      "sha256": "7e88d81a03048b77e04d9f3071c7dd35f163b93806261da0f9d3c47c0100b242"
+      "sha256": "73a7eadeb37ea2468ccdc2531d058f99f601245e6d86f450c392ed79b9e57af8"
     },
     {
       "path": ".agents/skills/thoth-sage/scripts/art.json",
@@ -1650,7 +1650,7 @@
       "ownership": "managed",
       "kind": "record",
       "source": null,
-      "sha256": "32155fb62d5382b289551cfae407df38cacaf89b7328b2cc7a8f854343ebe31a"
+      "sha256": "99b4881aa72154e68f421b655bf02c2e79cf13961e305dcb43feb399a88fdddb"
     }
   ],
   "routing": {
@@ -1662,10 +1662,10 @@
   "helperBinding": {
     "status": "proposed",
     "path": ".thoth/helper-pin.json",
-    "pinDigest": "c4af370c42e2a2bbaeb00fa7319e311d5bad2ac9895fd3a22a43e98a8f5a8a7f"
+    "pinDigest": "f409661643ab0d29a85d6d85af3fa7304a629a506c9c892a60dc4fb7822d5f38"
   },
   "hostActivation": "not-run",
   "capture": "not-configured",
   "applied": false,
-  "configurationDigest": "93625e004d463865d236419d34cd5e04b68eed324a3c9a3581805234c126eaf5"
+  "configurationDigest": "8a9f3ca266a452e8413fb92a2d3171a4c0d70c87f1d549f357fff74866f7bdb0"
 }

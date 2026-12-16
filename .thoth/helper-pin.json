@@ -1,5 +1,5 @@
 {
-  "canonicalBundleDigest": "c2a773f1840a9b978cc90774cd42c32f5bcf27d90a4db4bfa9b35f344d7efdfb",
+  "canonicalBundleDigest": "382c7f91660b59c5a324a06cd778b4caab68bd7d6ee20b993fd1115705589548",
   "dependencies": [
     {
       "contentDigest": "7ab53d7bc50ac55f4156dc3e7053c2bebfeaf6e1314292fca39a680b9ed19ac7",
@@ -58,15 +58,15 @@
       "version": "7.0.16"
     }
   ],
-  "digest": "c4af370c42e2a2bbaeb00fa7319e311d5bad2ac9895fd3a22a43e98a8f5a8a7f",
+  "digest": "f409661643ab0d29a85d6d85af3fa7304a629a506c9c892a60dc4fb7822d5f38",
   "manifestPolicyVersion": 1,
   "package": {
-    "contentDigest": "ba53c0eb02f41aaab29c6181a44d371e77ff5ac5afcd0b424b89bea0b518575b",
+    "contentDigest": "f2971c19ecc2bd413ac73059d1af5a429d9d4808fa4fd70879494205766250f8",
     "entrypoint": "dist/packages/cli/src/main.js",
     "fileCount": 607,
     "name": "thoth-workspace",
-    "totalBytes": 4431675,
-    "version": "2026.1216.3"
+    "totalBytes": 4453482,
+    "version": "2026.1216.5"
   },
   "recordType": "helper-pin",
   "resolutions": [
