@@ -10,6 +10,7 @@ public sealed class HistoryTimelineView : Grid
     static readonly Color Accent = Color.FromArgb("#B5A0F4");
     static readonly Color Muted = Color.FromArgb("#BEC1D2");
     bool historyEnabled = true;
+    int historyDays = HistoryRetention.Days;
     float AxisLeft => 40;
     float PlotRight => 12;
     float railY = 60;
@@ -98,8 +99,9 @@ public sealed class HistoryTimelineView : Grid
     }
 
     public void Update(HistorySeries[] data, IEnumerable<HorizonEvent> upcoming, HistoryPreferences choices,
-        TimeZoneInfo timeZone, DateTimeOffset currentTime, bool isLoading = false, string? error = null)
+        TimeZoneInfo timeZone, DateTimeOffset currentTime, bool isLoading = false, string? error = null, int historyDays = HistoryRetention.Days)
     {
+        this.historyDays = historyDays;
         series = data; future = upcoming.OrderBy(e => e.At).ToArray(); preferences = choices;
         zone = timeZone; now = currentTime; loading = isLoading; loadError = error;
         // Keep each account's color stable through refresh, selection, and dashboard reordering.
@@ -121,8 +123,8 @@ public sealed class HistoryTimelineView : Grid
     {
         if (chart.Width <= 0) return;
         ColumnDefinitions[0].Width = new GridLength(Width < 850 ? 95 : 112);
-        var firstRecorded = series.SelectMany(s => s.Points).Select(p => (DateTimeOffset?)p.At).Min() ?? now;
-        model.Update(now, future.LastOrDefault()?.At, zone, Span, historyEnabled, earliestHistory: firstRecorded);
+        var firstRecorded = series.SelectMany(s => new[] { s.Points.FirstOrDefault()?.At, s.Events.FirstOrDefault()?.At }).Min() ?? now;
+        model.Update(now, future.LastOrDefault()?.At, zone, Span, historyEnabled, earliestHistory: firstRecorded, historyDays: historyDays);
         projectionOrigin = model.PositionAt(CoordinateAnchor);
         if (!ReferenceEquals(projectedSeries, series) || projectedZone != zone.Id)
         {

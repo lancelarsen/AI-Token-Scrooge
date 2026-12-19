@@ -2,6 +2,10 @@
 
 Contributions are welcome. These are open tasks, not promises of provider availability or delivery dates. Check the current implementation and related issues before starting. Older implementation cards remain in [Implementation Tasks](todo.md) and [History Tasks](history-todo.md).
 
+## Reset Horizon
+
+Verify that changing history retention updates the chart and navigator together. Check the earliest available sample at both desktop and narrow widths, including ranges that cross daylight saving time.
+
 ## Additional Providers
 
 The Chrome preview now includes in-app installation help, a bundled extension folder, and the Token Baron toolbar icon. User screenshots confirmed initial API credit connection and balance display on November 17, 2026. Background refresh, restart, and broader acceptance remain open in the linked checklist.

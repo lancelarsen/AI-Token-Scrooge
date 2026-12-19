@@ -55,14 +55,14 @@ public sealed class HorizonView : Border
         SetHistoryVisible(true);
     }
     public void Update(IEnumerable<HorizonEvent> source, HistorySeries[] series, HistoryPreferences choices, TimeZoneInfo zone,
-        DateTimeOffset now, bool loading = false, string? error = null)
+        DateTimeOffset now, bool loading = false, string? error = null, int historyDays = HistoryRetention.Days)
     {
         var events = HorizonTimeline.VisibleEvents(source, choices);
         refreshLabel.Text = $"Quota Refresh ({events.Count(e => !e.IsExpiry)})";
         expiryLabel.Text = $"Expirations ({events.Count(e => e.IsExpiry)})";
         updating = true; historyToggle.IsToggled = choices.Enabled; updating = false;
         SetHistoryVisible(choices.Enabled);
-        history.Update(series, events, choices, zone, now, loading, error);
+        history.Update(series, events, choices, zone, now, loading, error, historyDays);
         hint.Text = choices.Enabled ? "Scroll Left for History" : "Select Services to Filter Timeline";
     }
     void SetHistoryVisible(bool enabled) => history.SetHistoryEnabled(enabled);

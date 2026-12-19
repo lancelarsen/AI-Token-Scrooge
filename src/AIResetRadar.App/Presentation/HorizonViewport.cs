@@ -1,17 +1,19 @@
+using AIResetRadar.Core;
+
 namespace AIResetRadar.App.Presentation;
 
 /// <summary>Calendar-day geometry shared by the horizon, history graph, and overview navigator.</summary>
 public sealed class HorizonViewport
 {
-    public const int HistoryDays = 7;
+    public const int DefaultHistoryDays = 7;
     public const double MinimumDayWidth = 80;
     double startCoordinate;
     double endCoordinate;
     bool initialized;
 
     public HorizonViewport(DateTimeOffset now, DateTimeOffset? furthestFuture, TimeZoneInfo timeZone,
-        double viewportWidth, bool historyEnabled = true, DateTimeOffset? earliestHistory = null) =>
-        Update(now, furthestFuture, timeZone, viewportWidth, historyEnabled, earliestHistory);
+        double viewportWidth, bool historyEnabled = true, DateTimeOffset? earliestHistory = null, int historyDays = DefaultHistoryDays) =>
+        Update(now, furthestFuture, timeZone, viewportWidth, historyEnabled, earliestHistory, historyDays);
 
     public DateTimeOffset Now { get; private set; }
     public DateTimeOffset StartAt { get; private set; }
@@ -35,7 +37,7 @@ public sealed class HorizonViewport
 
     /// <summary>Update data/layout without losing the date a person is browsing.</summary>
     public void Update(DateTimeOffset now, DateTimeOffset? furthestFuture, TimeZoneInfo timeZone,
-        double viewportWidth, bool historyEnabled = true, DateTimeOffset? earliestHistory = null)
+        double viewportWidth, bool historyEnabled = true, DateTimeOffset? earliestHistory = null, int historyDays = DefaultHistoryDays)
     {
         ArgumentNullException.ThrowIfNull(timeZone);
         var previousLeft = initialized ? VisibleStart : now;
@@ -45,14 +47,12 @@ public sealed class HorizonViewport
         ViewportWidth = double.IsFinite(viewportWidth) ? Math.Max(1, viewportWidth) : 1;
         HistoryEnabled = historyEnabled;
         LastEventAt = furthestFuture is { } last && last > now ? last : now;
-        var localNow = TimeZoneInfo.ConvertTime(now, timeZone).DateTime;
         var todayStart = Midnight(Today, timeZone);
         var futureEnd = Midnight(LastDate.AddDays(1), timeZone);
         if (historyEnabled)
         {
-            // Preserve the local clock time seven dates earlier. The fractional-day projection
-            // below keeps DST dates equally wide while preserving the order of repeated hours.
-            StartAt = ResolveLocal(localNow.AddDays(-HistoryDays), timeZone);
+            // Use the store's exact cutoff. Calendar projection still gives every local day equal width.
+            StartAt = HistoryRetention.Cutoff(now, historyDays);
             if (earliestHistory is { } first && first > StartAt) StartAt = first < now ? first : now;
             startCoordinate = Coordinate(StartAt, timeZone);
             var historySpan = Coordinate(now, timeZone) - startCoordinate;

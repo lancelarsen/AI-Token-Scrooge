@@ -201,6 +201,49 @@ public class HorizonViewportTests
         Assert.False(view.FollowingToday);
     }
 
+    [Theory]
+    [InlineData(7)]
+    [InlineData(30)]
+    [InlineData(90)]
+    [InlineData(365)]
+    public void SelectedHistoryRangeMatchesStorageAndKeepsUniformDayAnchorsAcrossDst(int days)
+    {
+        var now = DateTimeOffset.Parse("2026-11-04T09:49:00-06:00");
+        var view = new HorizonViewport(now, now.AddDays(3), Central, 980,
+            earliestHistory: now.AddDays(-400), historyDays: days);
+        Assert.Equal(view.Today.AddDays(-days), view.FirstDate);
+        Close(now.AddDays(-days), view.StartAt);
+        Assert.Equal(view.PixelsPerDay / 2, view.FutureDayPosition(view.Today) - view.ScrollOffset, 6);
+        view.CenterFromOverview(0, 600);
+        Close(view.StartAt, view.VisibleStart);
+        for (var date = view.FirstDate; date < view.Today; date = date.AddDays(1))
+            Assert.Equal(view.PixelsPerDay, view.FutureDayPosition(date.AddDays(1)) - view.FutureDayPosition(date), 6);
+
+        var first = DateTimeOffset.Parse("2026-11-01T01:30:00-05:00");
+        var second = first.AddHours(1);
+        view.ScrollTo(view.PositionAt(first));
+        Assert.Equal(view.PixelsPerDay / 25, view.PositionAt(second) - view.ScrollOffset, 5);
+        view.Update(now, now.AddDays(3), Central, 480, historyDays: days);
+        Assert.Equal(view.Today.AddDays(-days), view.FirstDate);
+        Close(first, view.VisibleStart);
+        Close(second, view.DateAt(view.PositionAt(second)));
+    }
+
+    [Fact]
+    public void ChangingHistoryRangePreservesBrowsingUntilRetentionOrFirstSampleClampsIt()
+    {
+        var first = Now.AddDays(-52).AddHours(-2);
+        var view = new HorizonViewport(Now, null, Central, 980, earliestHistory: first, historyDays: 90);
+        view.ScrollTo(0);
+        Close(first, view.VisibleStart);
+        view.Update(Now, null, Central, 980, earliestHistory: first, historyDays: 365);
+        Close(first, view.VisibleStart);
+        view.Update(Now, null, Central, 980, earliestHistory: first, historyDays: 30);
+        Close(Now.AddDays(-30), view.VisibleStart);
+        view.Update(Now, null, Central, 980, earliestHistory: first);
+        Close(Now.AddDays(-7), view.VisibleStart);
+    }
+
     [Fact]
     public void HistoryCannotScrollBeforeFirstRecordedSample()
     {

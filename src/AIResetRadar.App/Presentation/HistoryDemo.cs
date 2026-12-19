@@ -6,9 +6,10 @@ namespace AIResetRadar.App.Presentation;
 public static class HistoryDemo
 {
     public static HistorySeries[] Build(ProviderAccount[] accounts,
-        IReadOnlyDictionary<string, QuotaSnapshot> snapshots, DateTimeOffset now, TimeZoneInfo zone)
+        IReadOnlyDictionary<string, QuotaSnapshot> snapshots, DateTimeOffset now, TimeZoneInfo zone,
+        int historyDays = HorizonViewport.DefaultHistoryDays)
     {
-        var start = new HorizonViewport(now, null, zone, 700).StartAt;
+        var start = HistoryRetention.Cutoff(now, historyDays);
         List<HistorySeries> result = [];
         foreach (var account in accounts.Where(a => a.Enabled))
         {

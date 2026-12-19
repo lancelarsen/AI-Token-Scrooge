@@ -24,7 +24,7 @@ API billing connections raise the database version to 5 when their credential is
 
 ## Graph Loading and Drawing
 
-The first load reads the visible seven-day range and a preceding anchor. Later loads query only runs whose revision changed. An extended run replaces its former cached endpoint, while a new state appends a run. The immutable cache is adopted only after cancellation/signature checks, so an older asynchronous load cannot overwrite newer results. Identity changes or requests for an earlier uncached range force a fresh bounded load.
+Reset Horizon loads the selected retention period and one preceding anchor. The navigator reaches the earliest available sample or event within that period. Changing the setting refreshes the range immediately. Increasing it cannot restore deleted history. Later loads query only runs whose revision changed. An extended run replaces its former cached endpoint, while a new state appends a run. The immutable cache is adopted only after cancellation/signature checks, so an older asynchronous load cannot overwrite newer results. Identity changes or requests for an earlier uncached range force a fresh bounded load.
 
 The graph still uses screen-pixel reduction with first/last/minimum/maximum values per bucket. Segment boundaries, replenishments and estimated-span edges are retained. Hover retains the original measured endpoints; intervals between observations remain estimates. Existing equal-day calendar geometry and exact timestamp event positions are unchanged.
 
