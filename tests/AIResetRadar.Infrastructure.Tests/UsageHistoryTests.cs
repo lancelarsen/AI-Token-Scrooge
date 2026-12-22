@@ -17,6 +17,56 @@ public class UsageHistoryTests
         new((account ?? OpenAi).Id, (account ?? OpenAi).Subject, (account ?? OpenAi).Scope, Start.AddMinutes(minutes),
             [window ?? Weekly()], null, PlanType: "plus");
 
+    [Theory]
+    [InlineData("OpenAI", "codex/secondary")]
+    [InlineData("Claude", "weekly")]
+    public void PaceWindowUsesExactWeeklyBoundaryAndNearestMatchingRefresh(string provider, string id)
+    {
+        var end = Start.AddDays(4).AddMinutes(21);
+        var series = UsageHistory.Build(OpenAi with { Provider = provider },
+            [Snapshot(0, Weekly(60, id, end))], Start, Start.AddDays(7));
+        HorizonEvent refresh = new("a", "", "", end, false, id);
+        HorizonEvent[] unrelated = [
+            refresh with { At = Start },
+            refresh with { At = Start.AddHours(1), IsExpiry = true },
+            refresh with { At = Start.AddHours(2), AccountId = "other" },
+            refresh with { At = Start.AddHours(3), WindowId = "short" }];
+        Assert.Null(UsageHistory.PaceWindow(series, unrelated, Start));
+        Assert.Null(UsageHistory.PaceWindow(series with { Points = [] }, [refresh], Start));
+        var pace = UsageHistory.PaceWindow(series, [.. unrelated, refresh with { At = end.AddDays(7) }, refresh], Start);
+        Assert.Equal((end.AddDays(-7), end), pace);
+    }
+
+    [Theory]
+    [InlineData("GitHub Copilot", "copilot/monthly")]
+    [InlineData("Devin", "devin/monthly")]
+    public void PaceWindowUsesLastMonthlyRefreshOrPreviousUtcCalendarMonth(string provider, string id)
+    {
+        var end = DateTimeOffset.Parse("2028-02-29T19:00:00-05:00");
+        var now = end.AddDays(-5);
+        var previous = end.AddDays(-27);
+        HorizonEvent refresh = new("a", "", "", end, false, id);
+        HistorySeries series = new(OpenAi with { Provider = provider }, "Monthly", "",
+            [new(now, 80, id, true)], []);
+        Assert.Equal((DateTimeOffset.Parse("2028-02-01T00:00:00Z"), end), UsageHistory.PaceWindow(series, [refresh], now));
+
+        HistoryEvent marker = new("a", id, "reset", previous, HistoryEventKind.ScheduledRefresh, previous, "");
+        series = series with { Events = [
+            marker, marker with { At = previous.AddMonths(-1) },
+            marker with { At = previous.AddDays(1), Kind = HistoryEventKind.EarnedResetExpiration },
+            marker with { At = previous.AddDays(2), WindowId = "other" }] };
+        Assert.Equal((previous, end), UsageHistory.PaceWindow(series, [refresh], now));
+    }
+
+    [Fact]
+    public void PaceWindowExcludesApiCreditPools()
+    {
+        const string id = "openai-api/credits";
+        HistorySeries series = new(OpenAi with { Provider = "OpenAI API" }, "Credit Pool", "",
+            [new(Start, 80, id, true)], []);
+        Assert.Null(UsageHistory.PaceWindow(series, [new("a", "", "", Start.AddDays(1), false, id)], Start));
+    }
+
     [Fact]
     public void UsesWeeklyDurationRatherThanPrimarySecondaryOrDisplayName()
     {

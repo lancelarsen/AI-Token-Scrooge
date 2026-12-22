@@ -30,6 +30,33 @@ public sealed record HistoryWindowSelection(QuotaWindow? Window, bool IsAmbiguou
 /// <summary>Projects recorded provider observations without manufacturing usage or reset events.</summary>
 public static class UsageHistory
 {
+    public static (DateTimeOffset Start, DateTimeOffset End)? PaceWindow(
+        HistorySeries series, IEnumerable<HorizonEvent> upcoming, DateTimeOffset now)
+    {
+        if (series.Latest is not { } latest) return null;
+        var refresh = upcoming.Where(e => !e.IsExpiry && e.At > now &&
+            e.AccountId == series.Account.Id && e.WindowId == latest.WindowId).MinBy(e => e.At);
+        if (refresh is null) return null;
+
+        var end = refresh.At.ToUniversalTime();
+        DateTimeOffset start;
+        switch (series.Account.Provider) {
+            case "OpenAI" or "Claude":
+                start = end.AddDays(-7);
+                break;
+            case "GitHub Copilot" or "Devin":
+                // Prefer a recorded boundary when month lengths or billing dates vary.
+                start = series.Events.Where(e => e.Kind == HistoryEventKind.ScheduledRefresh &&
+                    e.AccountId == series.Account.Id && e.WindowId == latest.WindowId &&
+                    e.At <= now && e.At >= end.AddDays(-32))
+                    .Max(e => (DateTimeOffset?)e.At) ?? end.AddMonths(-1);
+                break;
+            default:
+                return null;
+        }
+        return start <= now ? (start, end) : null;
+    }
+
     public static bool SupportsProvider(string provider) => provider is "OpenAI" or "Claude" or "GitHub Copilot" or "Devin" or "OpenAI API";
 
     public static bool IsEligible(string provider, QuotaWindow window) => provider switch

@@ -4,6 +4,8 @@ Contributions are welcome. These are open tasks, not promises of provider availa
 
 ## Reset Horizon
 
+Check that each dashed pace line follows its account filter and ends at the exact quota reset time. When the previous monthly reset is missing from history, verify that the guide starts one UTC calendar month before the next reset.
+
 Verify that changing history retention updates the chart and navigator together. Check the earliest available sample at both desktop and narrow widths, including ranges that cross daylight saving time.
 
 ## Additional Providers

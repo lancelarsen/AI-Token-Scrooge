@@ -438,6 +438,14 @@ public sealed class HistoryTimelineView : Grid
             if (!owner.historyEnabled) return;
             c.Font = Microsoft.Maui.Graphics.Font.Default;
             c.SaveState(); c.ClipRectangle(owner.AxisLeft, owner.PlotTop, owner.Span, owner.plotBottom - owner.PlotTop);
+            c.StrokeSize = 1;
+            c.StrokeDashPattern = [4, 4];
+            foreach (var s in owner.Visible) {
+                if (UsageHistory.PaceWindow(s, owner.future, owner.now) is not { } pace) continue;
+                c.StrokeColor = Color.FromArgb(owner.ColorOf(s)).WithAlpha(.6f);
+                c.DrawLine(owner.PlotX(pace.Start), owner.PlotY(100), owner.PlotX(pace.End), owner.PlotY(0));
+            }
+            c.StrokeDashPattern = null;
             foreach (var s in owner.Visible) {
                 var color = Color.FromArgb(owner.ColorOf(s));
                 var points = UsageHistory.Downsample(s.Points, owner.ContentX, owner.model.ScrollOffset, owner.model.ScrollOffset + owner.Span);

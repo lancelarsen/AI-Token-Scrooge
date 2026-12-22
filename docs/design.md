@@ -157,6 +157,8 @@ Custom Order uses the selected six-dot grip treatment. Preserve the user's order
 
 ## Reset Horizon Invariants
 
+- With History on, draw a thin dashed line in the account color from 0% used at the start of the current quota window to 100% at its next reset. A solid usage trace above the line means the account has used more than its share of the quota for the time elapsed. Skip expirations and accounts without a matching reset.
+
 - Wheel input over the chart, day headings, and event icons pans the timeline horizontally and never scrolls the dashboard vertically, including at timeline boundaries. Attach wheel handling to the common chart host so overlaid clickable event tiles follow the same route. Keep event clicks, tooltips, and keyboard navigation intact.
 
 - History on/off uses one timeline renderer for day headings, rail, circles, future events, and navigator. Toggle only the historical content.
