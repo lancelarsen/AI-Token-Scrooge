@@ -28,6 +28,10 @@ These are descriptions of this repository's implementation, not guarantees that 
 
 ### Devin Enterprise
 
+If sign-in returns to Preferences but the connection fails, check which step Scrooge reports. It needs one unambiguous User ID in Preferences, monthly ACU usage in My Analytics and the same User ID when it returns to Preferences. A missing User ID alone tells you nothing about analytics access. If My Analytics is missing from Settings > Personal, ask your administrator to check the View Personal Analytics permission.
+
+Run `node --test tests/DevinBrowser.test.mjs` to check the page readers with synthetic data. Verify company sign-in separately in the Windows app.
+
 The Windows app opens the tenant's Devin site in a dedicated WebView2 profile. Workspace input accepts an HTTPS tenant on `devinenterprise.com` and discards any path, query, or login hint. The user completes company sign-in in the provider page. Scrooge reads the user ID from Preferences before and after reading My Analytics and binds the account to the enterprise host. Personal totals span the user's organizations within that enterprise.
 
 My Analytics supplies monthly Agent Compute Units (ACUs). The adapter prefers the usage-limit meter. When only the consumption figure is visible, it leaves the allowance unknown. It accepts a reset only when the displayed date and time resolve unambiguously in the browser's time zone within the next monthly window. Background refresh uses the same account profile and never opens a sign-in prompt. The provider controls the page layout and role permissions. See [Devin Personal Analytics](https://docs.devin.ai/enterprise/security-access/personal-analytics).

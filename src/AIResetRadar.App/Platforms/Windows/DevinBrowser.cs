@@ -57,8 +57,9 @@ internal sealed class DevinBrowser : IDevinBrowser
             var subject = await IdentityAsync(core, origin, interactive, token);
             if (interactive) window.AppWindow.Hide();
             var analytics = new Uri(origin, "/settings/my-analytics");
-            var raw = await ReadPageAsync<string[]>(core, analytics, UsageScript, false, token);
-            var verified = await IdentityAsync(core, origin, false, token);
+            var raw = await ReadPageAsync<string[]>(core, analytics, UsageScript, false,
+                "Scrooge verified your Devin account but couldn't read monthly ACUs in My Analytics. Check whether Settings > Personal > My Analytics shows your usage.", token);
+            var verified = await IdentityAsync(core, origin, false, token, confirming: true);
             if (subject != verified) throw new ProviderAccessException("The Devin account changed during the usage check.", SourceHealth.AuthenticationRequired);
             return DevinUsage.Parse(subject, raw, DateTimeOffset.UtcNow);
         }
@@ -69,30 +70,46 @@ internal sealed class DevinBrowser : IDevinBrowser
         }
     }
 
-    static async Task<string> IdentityAsync(CoreWebView2 core, Uri origin, bool interactive, CancellationToken ct)
+    static async Task<string> IdentityAsync(CoreWebView2 core, Uri origin, bool interactive, CancellationToken ct,
+        bool confirming = false)
     {
         var id = await ReadPageAsync<string>(core, new Uri(origin, "/settings/preferences"),
-            "document.querySelector('#profile-user-id p')?.innerText?.trim() || null", interactive, ct);
+            IdentityScript, interactive, confirming
+                ? "Scrooge couldn't confirm your User ID in Devin Preferences after reading My Analytics. Try signing in again."
+                : "Scrooge couldn't read your User ID in Devin Preferences. Check whether Preferences shows a User ID.", ct);
         if (!Regex.IsMatch(id, @"\A[A-Za-z0-9:|_-]{1,160}\z"))
             throw new ProviderAccessException("Devin did not supply a recognizable user ID.", SourceHealth.Unsupported);
         return id;
     }
 
-    static async Task<T> ReadPageAsync<T>(CoreWebView2 core, Uri target, string expression, bool allowSignIn, CancellationToken ct) where T : class
+    static async Task<T> ReadPageAsync<T>(CoreWebView2 core, Uri target, string expression, bool allowSignIn,
+        string missingData, CancellationToken ct) where T : class
     {
         // Check again inside the document so a navigation race cannot read another origin or an SSO form.
         var script = "location.origin === " + JsonSerializer.Serialize(target.GetLeftPart(UriPartial.Authority))
             + " && location.pathname === " + JsonSerializer.Serialize(target.AbsolutePath) + " ? (" + expression + ") : null";
         var loading = true;
         CoreWebView2NavigationCompletedEventArgs? finished = null;
-        void Started(CoreWebView2 _, CoreWebView2NavigationStartingEventArgs e) { loading = true; finished = null; }
-        void Completed(CoreWebView2 _, CoreWebView2NavigationCompletedEventArgs e) { loading = false; finished = e; }
+        DateTimeOffset? arrived = null;
+        ulong navigation = 0;
+        void Started(CoreWebView2 _, CoreWebView2NavigationStartingEventArgs e)
+        {
+            navigation = e.NavigationId;
+            arrived = null;
+            loading = true;
+            finished = null;
+        }
+        void Completed(CoreWebView2 _, CoreWebView2NavigationCompletedEventArgs e)
+        {
+            if (e.NavigationId != navigation) return;
+            loading = false;
+            finished = e;
+        }
         core.NavigationStarting += Started;
         core.NavigationCompleted += Completed;
         try
         {
             core.Navigate(target.AbsoluteUri);
-            DateTimeOffset? arrived = null;
             bool retriedLanding = false;
             while (true)
             {
@@ -120,8 +137,10 @@ internal sealed class DevinBrowser : IDevinBrowser
                         : "Your account could not open Devin My Analytics.", login ? SourceHealth.AuthenticationRequired : SourceHealth.PermissionRequired);
                 }
                 arrived ??= DateTimeOffset.UtcNow;
+                var readingNavigation = navigation;
                 var json = await core.ExecuteScriptAsync(script);
                 ct.ThrowIfCancellationRequested();
+                if (loading || navigation != readingNavigation) continue;
                 if (json.Length is > 0 and <= 2048 && JsonSerializer.Deserialize<T>(json) is { } data)
                 {
                     // Devin loads the monthly summary and the quota meter independently.
@@ -129,7 +148,7 @@ internal sealed class DevinBrowser : IDevinBrowser
                         || DateTimeOffset.UtcNow - arrived > TimeSpan.FromSeconds(12)) return data;
                 }
                 if (DateTimeOffset.UtcNow - arrived > TimeSpan.FromSeconds(14))
-                    throw new ProviderAccessException("Devin did not show the expected account or usage information. Check My Analytics in your workspace.", SourceHealth.Unsupported);
+                    throw new ProviderAccessException(missingData, SourceHealth.Unsupported);
             }
         }
         finally
@@ -139,14 +158,32 @@ internal sealed class DevinBrowser : IDevinBrowser
         }
     }
 
+    const string IdentityScript = """
+        (() => {
+            const ids = new Set();
+            for (const root of document.querySelectorAll('#profile-user-id, [data-testid="profile-user-id"], [data-testid="user-id"]')) {
+                const fields = root.matches?.('input[readonly], input[disabled], code, p, span')
+                    ? [root] : root.querySelectorAll('p, code, span, input[readonly], input[disabled]');
+                for (const field of fields) {
+                    if (field.closest('button, [role="button"]')) continue;
+                    const id = (field.matches('input') ? field.value : field.innerText)?.trim();
+                    if (!id || /^(?:copy|copied|user|id|user[-_]?id|hidden|loading|null|undefined)$/i.test(id)) continue;
+                    if (/^[A-Za-z0-9:|_-]{1,160}$/.test(id)) ids.add(id);
+                }
+            }
+            return ids.size === 1 ? [...ids][0] : null;
+        })()
+        """;
+
     const string UsageScript = """
         (() => {
-            const text = document.querySelector('#main-content')?.innerText ?? '';
+            const main = document.querySelector('#main-content') ?? document.querySelector('main, [role="main"]');
+            const text = main?.innerText ?? '';
             const amount = '([0-9][0-9,.]*)';
             const numbers = text.match(new RegExp(amount + '\\s*\\/\\s*' + amount + '\\s*\\(\\s*[0-9.]+\\s*%\\s*\\)\\s*ACUs consumed since', 'i'));
-            const monthly = text.match(/Monthly ACU limit usage\s+([0-9][0-9,.]*)\s*\/\s*([0-9][0-9,.]*)/i);
+            const monthly = text.match(/Monthly ACU limit usage\s*:?\s*([0-9][0-9,.]*)\s*\/\s*([0-9][0-9,.]*)/i);
             const meter = numbers ?? monthly;
-            const used = text.match(/Monthly ACUs consumed\s+([0-9][0-9,.]*)/i);
+            const used = text.match(/Monthly ACUs consumed\s*:?\s*([0-9][0-9,.]*)/i);
             if (!meter && !used) return null;
             const reset = text.match(/Resets\s+(\d{1,2}\/\d{1,2})\s+at\s+(\d{1,2}:\d{2}\s*[AP]M)/i);
             return [meter?.[1] ?? used[1], meter?.[2] ?? '', reset ? reset[1] + ' ' + reset[2] : '',
