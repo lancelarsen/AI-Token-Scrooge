@@ -223,9 +223,10 @@ def health(paths):
     return dict(words=sizes,fingerprint=digest(hashes), possible_conflicts=conflicts, repeated=duplicate)
 
 
-def observations(db, project):
-    return [dict(json.loads(data), recorded=at) for data,at in db.execute(
+def observations(db, project, linked=True):
+    rows=[dict(json.loads(data), recorded=at) for data,at in db.execute(
         'SELECT data,at FROM events WHERE project=? ORDER BY rowid',(project,))]
+    return delegation.apply_reviews(rows) if linked else rows
 
 
 def measured(row):
@@ -938,7 +939,7 @@ def skill_stats(rows):
 
 
 def peer_pass(event):
-    if event.get('review_result')!='pass':
+    if event.get('review_result')!='pass' or event.get('review_linked') is False:
         return False
     plan=peer_plan(event['role'],event.get('risk','low'),event['task'])
     return not plan or not plan['independent'] or (
@@ -982,9 +983,8 @@ def check_resolution(db,project,entry):
     key=entry.get('resolves')
     if not key:
         return
-    prior=db.execute('SELECT data FROM events WHERE project=? AND id=?',(project,key)).fetchone()
-    check(prior,'Unknown prior review')
-    old=json.loads(prior[0])
+    old=next((r for r in observations(db,project) if r['id']==key),None)
+    check(old,'Unknown prior review')
     check(old['role']==entry['role'] and old['task']==entry['task'] and old.get('scope')!='personal'
           and old.get('trigger')=='task' and peer_summary([old]) and old.get('goal')==entry.get('goal')
           and old.get('review_ref')!=entry['review_ref']
@@ -1458,7 +1458,7 @@ def training_cases(role,n,coach):
     return cases
 
 
-METHOD_RELEASE='2026.1229.1'
+METHOD_RELEASE='2027.101.1'
 
 
 # Public catalog names identify methods, never evidence of activation. @1 is
@@ -2271,6 +2271,74 @@ def unique_fields(pairs):
     return dict(pairs)
 
 
+def verify_install_witness(root,storage,transaction,intent,task,plan,manifest_hash,pin_hash):
+    """Match the trusted wizard's input while it holds the native checkout and storage locks."""
+    check(sys.stdin is not None and not sys.stdin.isatty(),'Expected wizard input')
+    raw=sys.stdin.buffer.read(16385)
+    check(0<len(raw)<=16384,'Invalid setup input size')
+    witness=json.loads(raw.decode('utf-8'),object_pairs_hook=unique_fields)
+    expected=dict(schemaVersion=1,transactionId=transaction,projectRoot=str(root),storageRoot=str(storage),
+                  projectId=intent['projectId'],checkoutId=intent['checkoutId'],taskId=task,
+                  planDigest=plan,manifestHash=manifest_hash,pinHash=pin_hash)
+    check(re.fullmatch(r'[0-9a-f]{64}',plan) and witness==expected
+          and type(witness['schemaVersion']) is int,'Mismatched setup evidence')
+
+
+def install_intent(root,receipt,transaction):
+    """Check the wizard's committed first-install intent. Never follow a project-supplied path."""
+    def sha(raw):
+        return hashlib.sha256(raw).hexdigest()
+
+    def read(path,limit=65536):
+        info=plain(path)
+        check(stat.S_ISREG(info.st_mode) and info.st_nlink==1 and info.st_size<=limit,'Unsafe setup file')
+        with path.open('rb') as stream:
+            check(os.path.samestat(info,os.fstat(stream.fileno())),'Setup file changed')
+            data=stream.read(limit+1)
+        check(len(data)==info.st_size,'Setup file changed')
+        return json.loads(data.decode('utf-8'),object_pairs_hook=unique_fields),sha(data)
+
+    path=Path(receipt)
+    uuid=r'[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}'
+    check(re.fullmatch(uuid,transaction) and path.is_absolute() and '..' not in path.parts
+          and not path.drive.startswith('\\\\') and re.fullmatch(r'[0-9a-f]{64}\.json',path.name),
+          'Invalid setup receipt')
+    directory=path.parent
+    storage=directory.parent.parent
+    check(directory==storage/'guided-setup'/sha(str(root).encode())[:32] and not storage.is_relative_to(root)
+          and not root.is_relative_to(storage),'Invalid setup directory')
+    for folder in (*reversed(directory.parents),directory,storage/'vault',root/'.thoth',root/'.thoth/local'):
+        check(stat.S_ISDIR(plain(folder).st_mode),'Unsafe setup directory')
+    check(not os.path.lexists(directory/('feedback-'+transaction+'.json')),'Setup feedback already processed')
+    # The native workspace verifies storage.json and holds it exclusively on Windows.
+    # Match its locked storage root to this external receipt instead of reopening the file.
+    review,_=read(path,16*1024*1024)
+    proof,_=read(directory/('transaction-'+transaction+'.json'))
+    manifest,fingerprint=read(root/'.thoth/render-manifest.json',4*1024*1024)
+    pin,pin_hash=read(root/'.thoth/helper-pin.json')
+    check(proof['feedbackPending'] is True and path.stem==proof['reviewDigest']==review['reviewDigest'] and
+          proof['manifestHash']==review['manifestHash']==fingerprint,'Unexpected setup transaction')
+    intent=review['feedback']
+    fields=('schemaVersion','issuedAt','sageMode','numericFeedback','previewDigest','nonce','projectId','checkoutId','pinDigest')
+    check(tuple(intent)==fields and type(intent['schemaVersion']) is int and intent['schemaVersion']==1
+          and intent['sageMode'] in ('suggest','private','manual') and intent['numericFeedback']=='inherit'
+          and re.fullmatch(r'[0-9a-f]{64}',intent['previewDigest']) and re.fullmatch(uuid,intent['nonce'])
+          and re.fullmatch(r'[0-9a-f]{64}',intent['pinDigest'])
+          and re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}Z',intent['issuedAt']),
+          'Invalid installation preference')
+    key=sha((str(root).lower() if os.name=='nt' else str(root)).encode())[:24]
+    check(manifest['recordType']=='codex-render-manifest' and manifest['projectRoot']==str(root)
+          and manifest['projectId']==intent['projectId']=='project-'+key and intent['checkoutId']=='checkout-'+key
+          and pin['recordType']=='helper-pin' and pin['digest']==manifest['helperBinding']['pinDigest']
+          ==intent['pinDigest']==review['pinDigest']
+          and [r['status'] for r in manifest['roles'] if r['role']=='sage']==['selected']
+          and any(r['role']=='sage' for r in manifest['learning']['roles']),'Different installation')
+    task='guided-setup-'+sha(json.dumps(intent,separators=(',',':')).encode())[:36]
+    check(review['workflow']['taskId']==task,'Changed installation preference')
+    verify_install_witness(root,storage,transaction,intent,task,review['planDigest'],fingerprint,pin_hash)
+    return datetime.datetime.fromisoformat(intent['issuedAt']),intent['sageMode']
+
+
 def exam_payload():
     raw=sys.stdin.buffer.read(24577)
     check(len(raw)<=24576,'Oversized submission')
@@ -2693,19 +2761,6 @@ def open_goal(db,project,goal):
             AND json_extract(data,'$.trigger')='goal' ''',(project,goal)).fetchone(),'Goal already reviewed')
 
 
-def reconcile(db,project,goal,roster):
-    assignments=db.execute('''SELECT id,closed FROM assignments
-        WHERE project=? AND json_extract(spec,'$.goal')=?''',(project,goal)).fetchall()
-    pending=[i for i,end in assignments if not end]
-    check(not pending,'Finish assignments before closing goal: '+','.join(pending[:12]))
-    expected=(roster or '').split(',')
-    check(roster and all(slug(k) for k in expected) and len(set(expected))==len(expected)
-          and set(expected)=={k for k,_ in assignments},'Supply --roster with exactly the dispatched assignment IDs')
-    actual={x['id'] for x in observations(db,project) if x.get('trigger')=='task'
-            and x.get('scope')!='personal' and x.get('goal')==goal and x.get('generation')==1}
-    check(actual==set(expected),'Assignment evidence missing from goal')
-
-
 def stamp_assignment(db,project,entry,checks):
     first=checks[0]['result'] if checks else entry.get('first_check')
     reason=entry.get('reason')
@@ -2733,30 +2788,6 @@ def stamp_assignment(db,project,entry,checks):
               ORDER BY rowid DESC LIMIT 1''',(project,entry['role'])).fetchone()
         entry['instruction_version']=digest([entry['role'],last, FIRST_RULE[entry['role']]])[:16]
     check(slug(entry['instruction_version']),'Invalid instruction version')
-
-
-def ledger_parser(sub):
-    brief=sub.choices['brief']
-    brief.add_argument('--stack',choices=_STACKS)
-    brief.add_argument('--assignment',type=library_label)
-    brief.add_argument('--goal',type=library_label)
-    brief.add_argument('--direct',action='store_true')
-    cmds=sub.add_parser('ledger',allow_abbrev=False).add_subparsers(dest='operation',required=True)
-    cmds.add_parser('status')
-    for name in ('bind','settle'):
-        cmds.add_parser(name,allow_abbrev=False).add_argument('--assignment',required=True,type=library_label)
-    cmds.add_parser('hook')
-    cmds.add_parser('invocation')
-    p=cmds.add_parser('skills',allow_abbrev=False)
-    p.add_argument('--assignment',required=True,type=library_label)
-    p.add_argument('--skill',action='append',type=bounded)
-    p.add_argument('--no-skills',action='store_true')
-    p=cmds.add_parser('check',allow_abbrev=False)
-    p.add_argument('--assignment',required=True,type=library_label)
-    p.add_argument('--evidence',required=True,type=library_label)
-    p.add_argument('--verification',required=True,choices=VERIFY)
-    p.add_argument('--result',choices=('pass','revise','fail','unknown'),required=True)
-    p.add_argument('--cause',choices=('defect','requirement','missed-lesson','handoff','design','other'))
 
 
 def channel(session,thread):
@@ -2846,12 +2877,15 @@ def ledger_action(db,project,args):
         return bound_invocation(db,project)
     if args.operation=='hook':
         return ledger_hook(db,project)
+    if args.operation=='reviews':
+        return dict(goal=args.goal,checks=delegation.review_queue(db,project,args.goal))
     if args.operation=='status':
         rows=observations(db,project)
         tasks=[x for x in rows if x.get('trigger')=='task' and x['scope']!='personal']
         opened=db.execute('SELECT id FROM assignments WHERE project=? AND closed IS NULL ORDER BY rowid DESC',(project,)).fetchall()
         pending=[a for a, in opened if not db.execute('SELECT 1 FROM skill_receipts WHERE project=? AND assignment=?',(project,a)).fetchone()]
         return dict(pendingSkills=pending[:20],openCount=len(opened),open=[a for a, in opened[:20]],coverage=coverage(tasks),
+                    vizierRevisions=delegation.revision_stats(db,project,tasks),
                     roles={TITLES[role]:role_metrics(role,tasks) for role in ROLES})
     if args.operation=='skills':
         row=db.execute('SELECT spec FROM assignments WHERE project=? AND id=? AND closed IS NULL',
@@ -2928,6 +2962,9 @@ def finish_assignment(db,project,entry):
             check(entry.get('first_pass') is None,'Conflicting first check')
     if checks:
         first,last=checks[0],checks[-1]
+        if first.get('cause') and (not closed or 'first_cause' in json.loads(db.execute(
+                'SELECT data FROM events WHERE project=? AND id=?',key).fetchone()[0])):
+            bind('first_cause',first['cause'])
         bind('first_pass',{'pass':1,'fail':0,'revise':0}.get(first['result']))
         bind('correct',{'pass':1,'fail':0,'revise':0}.get(last['result']))
         bind('verification',last['verification'])
@@ -3123,7 +3160,7 @@ def refresh_portfolio(db,project,submitted=False):
             if not main and mode!='private' and not existing and not submitted and not shared:
                 return 'local'
             eligible=enabled and mode!='isolated' and (main or mode=='private')
-            publish_counts(db,project,main,mode,enabled,observations(db,project) if eligible or shared else [])
+            publish_counts(db,project,main,mode,enabled,observations(db,project,False) if eligible or shared else [])
             if not db.execute('SELECT 1 FROM authority').fetchone():
                 return 'unregistered'
             folder=Path.home()/'.thoth-sage'
@@ -3545,11 +3582,17 @@ def action(db, project, args):
     automation=one('SELECT state FROM automation WHERE project=?',project) or 'on'
     main=one('SELECT project FROM authority')==project
     op = args.command
+    keep_counts=False
+    if op=='configure':
+        keep_counts=delegation.first_mode(db,project,args.mode)
+    if main and (op=='configure' and args.mode=='isolated' or op=='automation' and args.state=='off'):
+        db.execute('DELETE FROM new_project_consent WHERE project=?',(project,))
     if (op=='configure' and (args.mode=='isolated' or (not main and args.mode!='private'))) or (op=='automation' and args.state=='off'):
         withdraw_methods(db,project)
     if (op=='configure' and args.mode!=mode) or (op=='automation' and args.state=='off'):
         council.withdraw(db,project)
-        delegation.withdraw_counts(db,project)
+        if not keep_counts:
+            delegation.withdraw_counts(db,project)
     if op=='wisdom':
         return delegation.wisdom(db,project,args,main,mode,automation)
     if op=='council':
@@ -3650,6 +3693,7 @@ def action(db, project, args):
             check(len(encode(result).encode())<=2450,'Brief size limit exceeded')
         if op=='brief' and args.assignment:
             start_assignment(db,project,args,result)
+            delegation.review_hints(db,project,args,result)
             if args.lean:
                 delegation.trim_brief(result)
         return result
@@ -3728,6 +3772,8 @@ def action(db, project, args):
                 merge_uses(db,project,entry)
             finish_assignment(db,project,entry)
             delegation.task_fields(db,project,entry)
+            if 'first_cause' in entry:
+                check(entry.get('generation') and entry.get('classification') in ('revise','fail'),'Cause needs a missed first check')
             validate_mastery(entry)
             if entry.get('skill'):
                 sources=dict(db.execute('SELECT name,source FROM skill_invocations WHERE project=? AND assignment=?',(project,args.id)))
@@ -3770,12 +3816,13 @@ def action(db, project, args):
                     original.pop(field,None)
                 check(original==entry,'Checkpoint ID already binds different evidence')
                 return {'recorded':args.id,'replayed':True,'alerts':[],'sweeps':[],'signals':[]}
+            delegation.review_claim(db,project,entry)
             check_resolution(db,project,entry)
             if args.trigger=='goal':
                 check(args.goal and args.role=='chief' and args.scope!='personal','Goal close needs a Vizier goal ID')
                 check(not db.execute('''SELECT 1 FROM events WHERE project=? AND json_extract(data,'$.goal')=?
                       AND json_extract(data,'$.trigger')='goal' ''',(project,args.goal)).fetchone(),'Goal already reviewed')
-                reconcile(db,project,args.goal,args.roster)
+                delegation.reconcile(db,project,args.goal,args.roster)
             if args.focus and args.problem:
                 check(args.focus==args.problem,'Conflicting focus and classification')
             if args.lesson and args.scope!='personal':
@@ -3822,7 +3869,8 @@ def action(db, project, args):
             if comparison['investigate']:
                 issue={k:comparison[k] for k in ('role','model','task','investigate','delta')}
                 notify(db,project,alerts,'regression',issue,**issue)
-        if entry.get('scope')!='personal' and entry.get('risk') and not peer_pass(entry):
+        reviewed=delegation.apply_reviews(rows)[-1] if entry.get('generation')==1 else entry
+        if entry.get('scope')!='personal' and entry.get('risk') and not peer_pass(reviewed):
             plan=peer_plan(args.role,entry['risk'],args.task)
             if plan:
                 notify(db,project,alerts,'peer-review',args.id,role=args.role,reviewer=plan['name'])
@@ -4271,12 +4319,15 @@ def main():
                              metavar='{'+','.join(name.lower() for name in TITLES.values())+'}',
                              help='Current titles and legacy role identifiers are accepted.')
     sub=parser.add_subparsers(dest='command',required=True)
-    for op in ('status','register-main','review','refresh-status','compare-guides'):
+    for op in ('status','register-main','review','compare-guides'):
         sub.add_parser(op)
+    refresh_command=sub.add_parser('refresh-status',allow_abbrev=False)
+    refresh_command.add_argument('--new-install',type=Path,metavar='REVIEW_RECEIPT')
+    refresh_command.add_argument('--install-transaction',metavar='UUID')
     council.parser(sub)
     skills_parser(sub,role_option)
     library_parser(sub,role_option)
-    ledger_parser(sub)
+    delegation.ledger_parser(sub,library_label,bounded,VERIFY,_STACKS)
     sub.choices['brief'].add_argument('--risk',choices=RISK,default='standard')
     practical_parser(sub,role_option)
     p=sub.add_parser('mastery',allow_abbrev=False)
@@ -4287,6 +4338,7 @@ def main():
     choice=report.add_mutually_exclusive_group()
     choice.add_argument('--meter',choices=('on','off'))
     choice.add_argument('--sharing',choices=('on','off'))
+    choice.add_argument('--new-projects',choices=('on','off'))
     choice.add_argument('--status',action='store_true')
     choice.add_argument('--portfolio',action='store_true')
     sub.add_parser('model-source').add_argument('state',choices=('on','off'))
@@ -4306,7 +4358,8 @@ def main():
     p.add_argument('--active-projects',action='store_true')
     for op in ('record','checkpoint'):
         p=sub.add_parser(op,allow_abbrev=False)
-        for field in ('id','model','task','evidence'):
+        p.add_argument('--model',required=op=='record',default='auto',type=bounded)
+        for field in ('id','task','evidence'):
             p.add_argument('--'+field,required=True,type=bounded)
         role_option(p,required=True)
         p.add_argument('--scope',choices=['task','project','personal','universal'],default='project')
@@ -4373,6 +4426,8 @@ def main():
     p.add_argument('--inquisitor','--qa',dest='qa',type=bounded)
     delegation.options(sub.choices['brief'],sub.choices['checkpoint'])
     args=parser.parse_args()
+    if args.command=='refresh-status' and (args.new_install is None)!=(args.install_transaction is None):
+        parser.error('Supply --new-install and --install-transaction together')
     if getattr(args,'role',None):
         args.role=ALIASES[args.role]
     root=Path.cwd().resolve()
@@ -4386,6 +4441,8 @@ def main():
             if args.command=='refresh-status':
                 output=None
                 mode,enabled=db.execute("SELECT COALESCE((SELECT mode FROM settings WHERE project=?),'suggest'),COALESCE((SELECT state FROM automation WHERE project=?),'on')",(project,project)).fetchone()
+                if args.new_install is not None:
+                    feedback=delegation.install_feedback(db,project,root,args,mode,enabled)
                 if enabled=='on' and mode!='isolated':
                     rows=observations(db,project)
                     council.retry(db,project,mode,rows)
@@ -4394,6 +4451,8 @@ def main():
                 output=action(db,project,args)
         if args.command=='refresh-status':
             output=refresh(db,project,root)
+            if args.new_install is not None:
+                output['numericFeedback']=feedback
         elif args.command in ('configure','register-main','record','checkpoint','sweep','decide','import','contribute','automation','council') or getattr(args,'save',False):
             refreshed=refresh(db,project,root)
             if args.command=='checkpoint' and not output.get('replayed') and args.trigger in ('task','goal','milestone','release') and args.scope!='personal':
@@ -4444,6 +4503,10 @@ def main():
                     # 'repeat' is the coaching signal. Only the recorded check
                     # can distinguish an explicit zero from missing evidence.
                     output['repeatCheck']=entry.get('repeat')
+                    if entry.get('reviews'):
+                        output['reviewed']=entry['reviews']
+                    if entry.get('role')=='chief' and entry.get('first_pass')==0:
+                        output['firstCause']=entry.get('first_cause','unknown')
                     if entry.get('opportunity'):
                         output['priorUse']='reported' if entry.get('used_prior') else 'unreported'
                 if 'coordination' in entry:
@@ -4469,7 +4532,7 @@ def load_council():
     from types import ModuleType
     path=Path(__file__).with_name('council.py')
     source=small(path,256*1024).replace(b'\r\n',b'\n')
-    check(hashlib.sha256(source).hexdigest()=='84cac56c27a5acf88eec4ba669aa8080eec7a27010fc9c1b44762ade9c05383e','Unverified Council helper')
+    check(hashlib.sha256(source).hexdigest()=='ac31a01794a6534bb037ac7785be5fd2fc22a8e4e2c4ca3a01ea77009cc020c5','Unverified Council helper')
     module=ModuleType('thoth_council')
     for key in ('ROLES','TITLES','FIELDS','known_identifier','lessons','signals','weakness','setback','summarize','submit',
                 'validate','encode','digest','observations','route','check','bounded','now','peer_pass'):
@@ -4485,9 +4548,9 @@ def load_delegation():
     from types import ModuleType
     path=Path(__file__).with_name('delegation.py')
     source=small(path,256*1024).replace(b'\r\n',b'\n')
-    check(hashlib.sha256(source).hexdigest()=='a464b330d55960d659e45456b1457c91de43c810f53c0a962269bc661058f4e9','Unverified delegation helper')
+    check(hashlib.sha256(source).hexdigest()=='0b4cdce3a9f818782e9053e3e93bac7f1ba776f7e0998acd003c5b93e0e9573b','Unverified delegation helper')
     module=ModuleType('thoth_delegation')
-    for key in 'opted_in channel digest now observations gold_icon ALIASES PRACTICE RESPONSIBILITY ROLES ROLE_INDICATORS TITLES TOOLKITS check collective_counts collective_methods collective_summary combined_usage council coverage encode known_identifier measurement merge_public_methods peer_plan peer_summary plain public_methods role_metrics slug small usage_counts'.split():
+    for key in 'opted_in channel digest now observations gold_icon ALIASES PRACTICE RESPONSIBILITY ROLES ROLE_INDICATORS TITLES TOOLKITS check collective_counts collective_methods collective_summary combined_usage council coverage encode install_intent known_identifier measurement merge_public_methods peer_plan peer_summary plain public_methods role_metrics slug small usage_counts'.split():
         setattr(module,key,globals()[key])
     exec(compile(source,str(path),'exec'),vars(module))
     return module

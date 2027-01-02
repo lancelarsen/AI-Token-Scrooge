@@ -49,6 +49,11 @@
       "catalogDigest": "544b2e746a9ee4c4b29fc60cc4fa3c259ea0ab890fe9529d118d4cf150e4c067",
       "helperPinDigest": "c1483cae71850a5d748f6a57eff9554ab7c25ebbb2b3919038be17298b046de5",
       "version": "2026.1229.1"
+    },
+    {
+      "catalogDigest": "204465773592cc01479e1a29a14ca6981b840c7ed2dca4cafe7a90563fb80096",
+      "helperPinDigest": "a4f3fe926d2c45f6b3ac05ea55dc7f064e5d732b567c41e2283b16ae347ffd73",
+      "version": "2027.101.1"
     }
   ],
   "assets": [
@@ -185,7 +190,7 @@
       "path": ".thoth/agents/developer/ROLE.md",
       "removedBy": null,
       "state": "selected",
-      "upstreamSha256": "621798dc948f7d3c689b2f1422ba2868adf772d8bf9f38a9201c437a710ddeb2"
+      "upstreamSha256": "d1cc93dcc9001237fc7c90b141d3c169e9bdcf7d6b8ae79025612495a0964bc6"
     },
     {
       "id": "agents/developer/SKILLS.md",
@@ -401,7 +406,7 @@
       "path": ".thoth/agents/scribe/ROLE.md",
       "removedBy": null,
       "state": "selected",
-      "upstreamSha256": "392855b52b2e0b64dc4aa275b106f57542e9de69946e974ba1162077e2b4304e"
+      "upstreamSha256": "1486950003d193ddeab5fbb88ecd5cea6b3255a7ec497666c99241943bae3167"
     },
     {
       "id": "agents/scribe/SKILLS.md",
@@ -455,7 +460,7 @@
       "path": ".thoth/helper-pin.json",
       "removedBy": null,
       "state": "selected",
-      "upstreamSha256": "800da89306d49873acf44151be3b8b7fa66431eefd8abdf861ffe4c3fd20f796"
+      "upstreamSha256": "7ac1ea359d99c12d18023d11e9a4a7a7e0d9366d31df68253f29516f2a5c51af"
     },
     {
       "id": "control.render-manifest",
@@ -464,7 +469,7 @@
       "path": ".thoth/render-manifest.json",
       "removedBy": null,
       "state": "selected",
-      "upstreamSha256": "df47334b1146723ffeb943041341d94e8faae1f0432f6316d991baf3029b5388"
+      "upstreamSha256": "aef20acdb93bbc371721a822f3c3dd11ffe67820f406f7293a07d2c67b243c8d"
     },
     {
       "id": "control.routing",
@@ -473,7 +478,7 @@
       "path": "AGENTS.md",
       "removedBy": null,
       "state": "selected",
-      "upstreamSha256": "02f91bbf97c0772c6762f41149f216f61f474eed88ccb4bfa8ec6a8d8243f1e3"
+      "upstreamSha256": "e48edfc2d34372e6e7ae05e673914e0d1040c5da89532d8c45d36aa08381d316"
     },
     {
       "id": "skills/thoth-architect/SKILL.md",
@@ -734,7 +739,7 @@
       "path": ".agents/skills/thoth-goal/references/coordination.md",
       "removedBy": null,
       "state": "selected",
-      "upstreamSha256": "84489b0cc6eb9f0a709e6e750238a6cda8492bd4e6ff8813061322f785e666ff"
+      "upstreamSha256": "5a50d1659f4c9c4b54fde35b13f97f853e5cea879a417341c09361a39708463c"
     },
     {
       "id": "skills/thoth-goal/references/l2-design-challenge.md",
@@ -995,7 +1000,7 @@
       "path": ".agents/skills/thoth-sage/GUIDE.md",
       "removedBy": null,
       "state": "selected",
-      "upstreamSha256": "ad56762adf3c1a6721a9a692cf3f8cf8d371a798481b18de39a7f1b0a63f9118"
+      "upstreamSha256": "8f90d04f8ebfad08727f50658ceb70f0aadf1d23be3a59fa54fbd27f4d285f9d"
     },
     {
       "id": "skills/thoth-sage/SKILL.md",
@@ -1031,7 +1036,7 @@
       "path": ".agents/skills/thoth-sage/scripts/council.py",
       "removedBy": null,
       "state": "selected",
-      "upstreamSha256": "84cac56c27a5acf88eec4ba669aa8080eec7a27010fc9c1b44762ade9c05383e"
+      "upstreamSha256": "ac31a01794a6534bb037ac7785be5fd2fc22a8e4e2c4ca3a01ea77009cc020c5"
     },
     {
       "id": "skills/thoth-sage/scripts/delegation.py",
@@ -1040,7 +1045,7 @@
       "path": ".agents/skills/thoth-sage/scripts/delegation.py",
       "removedBy": null,
       "state": "selected",
-      "upstreamSha256": "a464b330d55960d659e45456b1457c91de43c810f53c0a962269bc661058f4e9"
+      "upstreamSha256": "0b4cdce3a9f818782e9053e3e93bac7f1ba776f7e0998acd003c5b93e0e9573b"
     },
     {
       "id": "skills/thoth-sage/scripts/methods.json",
@@ -1058,7 +1063,7 @@
       "path": ".agents/skills/thoth-sage/scripts/sage.py",
       "removedBy": null,
       "state": "selected",
-      "upstreamSha256": "c79ee46eb7d26233202e3c2636096f1aff3efaeed7421134625624d29197b5ea"
+      "upstreamSha256": "712db93a655fae738ca5011687e8ae06fecb3c2c438e792c9a53438f030f5c1b"
     },
     {
       "id": "skills/thoth-sage/scripts/scenarios.json",
@@ -1184,7 +1189,7 @@
       "path": ".agents/skills/thoth/SKILL.md",
       "removedBy": null,
       "state": "selected",
-      "upstreamSha256": "4b7349026d9447c4c8e409091d6944b1c0b2f83c44108cb9b6d66e39c68ddd2b"
+      "upstreamSha256": "ffb3a6b6270bf681ee66d49bc1584fd956ac3133b094ddb31a416ac555f407b3"
     },
     {
       "id": "skills/thoth/references/commands.md",
@@ -1247,7 +1252,7 @@
       "path": ".agents/skills/thoth/references/roles/developer.md",
       "removedBy": null,
       "state": "selected",
-      "upstreamSha256": "621798dc948f7d3c689b2f1422ba2868adf772d8bf9f38a9201c437a710ddeb2"
+      "upstreamSha256": "d1cc93dcc9001237fc7c90b141d3c169e9bdcf7d6b8ae79025612495a0964bc6"
     },
     {
       "id": "skills/thoth/references/roles/documentation.md",
@@ -1301,7 +1306,7 @@
       "path": ".agents/skills/thoth/references/roles/scribe.md",
       "removedBy": null,
       "state": "selected",
-      "upstreamSha256": "392855b52b2e0b64dc4aa275b106f57542e9de69946e974ba1162077e2b4304e"
+      "upstreamSha256": "1486950003d193ddeab5fbb88ecd5cea6b3255a7ec497666c99241943bae3167"
     },
     {
       "id": "skills/thoth/references/roles/security.md",
@@ -1313,7 +1318,7 @@
       "upstreamSha256": "bf5b319d45c1d7f1f97a33c3906acf666623d2c9761735b3bb0014be9eb5a75a"
     }
   ],
-  "configurationDigest": "4555ff4c232d80c7ad4b498152931452f2a3c0d0ce2e5c10bcbf7f62239c1d75",
+  "configurationDigest": "f489a1cfe10bc3e41cd637702b3dec6e2edac89a6eccda5fd0540373ad5016a7",
   "formats": {
     "adapter": "codex-role-pass-v1",
     "installation": 2,
@@ -1325,76 +1330,76 @@
     {
       "id": "core",
       "state": "enabled",
-      "version": "2026.1229.1"
+      "version": "2027.101.1"
     },
     {
       "id": "role.architect",
       "state": "enabled",
-      "version": "2026.1229.1"
+      "version": "2027.101.1"
     },
     {
       "id": "role.coordinator",
       "state": "enabled",
-      "version": "2026.1229.1"
+      "version": "2027.101.1"
     },
     {
       "id": "role.designer",
       "state": "enabled",
-      "version": "2026.1229.1"
+      "version": "2027.101.1"
     },
     {
       "id": "role.developer",
       "state": "enabled",
-      "version": "2026.1229.1"
+      "version": "2027.101.1"
     },
     {
       "id": "role.documentation",
       "state": "enabled",
-      "version": "2026.1229.1"
+      "version": "2027.101.1"
     },
     {
       "id": "role.gatekeeper",
       "state": "enabled",
-      "version": "2026.1229.1"
+      "version": "2027.101.1"
     },
     {
       "id": "role.qa",
       "state": "enabled",
-      "version": "2026.1229.1"
+      "version": "2027.101.1"
     },
     {
       "id": "role.researcher",
       "state": "enabled",
-      "version": "2026.1229.1"
+      "version": "2027.101.1"
     },
     {
       "id": "role.sage",
       "state": "enabled",
-      "version": "2026.1229.1"
+      "version": "2027.101.1"
     },
     {
       "id": "role.scribe",
       "state": "enabled",
-      "version": "2026.1229.1"
+      "version": "2027.101.1"
     },
     {
       "id": "role.security",
       "state": "enabled",
-      "version": "2026.1229.1"
+      "version": "2027.101.1"
     },
     {
       "id": "writing",
       "state": "enabled",
-      "version": "2026.1229.1"
+      "version": "2027.101.1"
     }
   ],
   "projectId": "project-96080ad11f8061e26a80c645",
   "recordType": "thoth-sync-state",
   "release": {
-    "catalogDigest": "544b2e746a9ee4c4b29fc60cc4fa3c259ea0ab890fe9529d118d4cf150e4c067",
+    "catalogDigest": "204465773592cc01479e1a29a14ca6981b840c7ed2dca4cafe7a90563fb80096",
     "packageName": "thoth-workspace",
-    "targetHelperPinDigest": "c1483cae71850a5d748f6a57eff9554ab7c25ebbb2b3919038be17298b046de5",
-    "version": "2026.1229.1"
+    "targetHelperPinDigest": "a4f3fe926d2c45f6b3ac05ea55dc7f064e5d732b567c41e2283b16ae347ffd73",
+    "version": "2027.101.1"
   },
   "schemaVersion": 1
 }
